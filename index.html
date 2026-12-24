@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-bn="স্ন্যাপজিস্ট: তথ্য থাকবে, ছবি মুছে যাবে">Snapgist: keep the information, delete the image</title>
+  <meta name="description" content="Snapgist is a mobile app that reads your screenshots, in Bangla and English, and saves what matters on small cards you can search. Then the images can go. It works offline.">
+  <meta name="theme-color" content="#14806c">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Snapgist">
+  <meta property="og:title" content="Keep the information, delete the image">
+  <meta property="og:description" content="A mobile app that reads your screenshots, in Bangla and English, and saves what matters on small cards you can search. Offline, on your phone.">
+  <meta property="og:image" content="__SITE__/media/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A screenshot of a receipt and the small Snapgist card made from it">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="media/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="media/icon-180.png">
+  <link rel="preload" href="media/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="lang.js"></script>
+  <script src="links.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+<!-- The icons are Material Icons by Google, Apache License 2.0. -->
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+<defs>
+<g id="mark">
+<path fill="#7FD6C0" transform="rotate(-12 46 53)" d="M39,35H54A5,5 0 0 1 59,40V66A5,5 0 0 1 54,71H39A5,5 0 0 1 34,66V40A5,5 0 0 1 39,35Z"/>
+<rect x="42" y="38" width="28" height="37" rx="5.5" fill="#fff"/>
+<rect x="47" y="51" width="18" height="4.4" rx="2.2" fill="#0B5D4E"/>
+<rect x="47" y="59" width="18" height="3.4" rx="1.7" fill="#A9CFC5"/>
+<rect x="47" y="65.6" width="11" height="3.4" rx="1.7" fill="#A9CFC5"/>
+<path fill="#FFC857" d="M68,28.5C69.9,37.1 69.9,37.1 78.5,39C69.9,40.9 69.9,40.9 68,49.5C66.1,40.9 66.1,40.9 57.5,39C66.1,37.1 66.1,37.1 68,28.5Z"/>
+</g>
+</defs>
+<symbol id="i-loud" viewBox="0 0 24 24"><path d="M3 9V15H6.98L12 20.02V3.98L6.98 9H3ZM16.5 12C16.5 10.22 15.47 8.72 14.02 7.97V16.03C15.47 15.28 16.5 13.78 16.5 12ZM14.02 3.23V5.3C16.88 6.14 18.98 8.81 18.98 12C18.98 15.19 16.88 17.86 14.02 18.7V20.77C18 19.88 21 16.27 21 12C21 7.73 18 4.12 14.02 3.23Z"/></symbol>
+<symbol id="i-mute" viewBox="0 0 24 24"><path d="M16.5 12C16.5 10.22 15.47 8.72 14.02 7.97V10.17L16.45 12.61C16.5 12.42 16.5 12.23 16.5 12ZM18.98 12C18.98 12.94 18.8 13.83 18.47 14.62L19.97 16.17C20.62 14.91 21 13.5 21 12C21 7.73 18 4.12 14.02 3.23V5.3C16.88 6.14 18.98 8.81 18.98 12ZM4.27 3 3 4.27 7.73 9H3V15H6.98L12 20.02V13.27L16.27 17.53C15.56 18.05 14.81 18.47 14.02 18.7V20.77C15.38 20.44 16.64 19.83 17.67 18.94L19.73 21L21 19.73L12 10.73L4.27 3ZM12 3.98 9.89 6.09 12 8.2V3.98Z"/></symbol>
+<symbol id="i-replay" viewBox="0 0 24 24"><path d="M12 5.02V0.98L6.98 6L12 11.02V6.98C15.33 6.98 18 9.7 18 12.98C18 16.31 15.33 18.98 12 18.98C8.67 18.98 6 16.31 6 12.98H3.98C3.98 17.44 7.59 21 12 21C16.41 21 20.02 17.44 20.02 12.98C20.02 8.58 16.41 5.02 12 5.02Z"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M8.02 5.02V18.98L18.98 12L8.02 5.02Z"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M6 18.98H9.98V5.02H6V18.98ZM14.02 5.02V18.98H18V5.02H14.02Z"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><path d="M15.52 14.02H14.72L14.44 13.73C15.42 12.61 15.98 11.11 15.98 9.52C15.98 5.91 13.08 3 9.52 3C5.91 3 3 5.91 3 9.52C3 13.08 5.91 15.98 9.52 15.98C11.11 15.98 12.61 15.42 13.73 14.44L14.02 14.72V15.52L18.98 20.48L20.48 18.98L15.52 14.02ZM9.52 14.02C7.03 14.02 5.02 12 5.02 9.52C5.02 7.03 7.03 5.02 9.52 5.02C12 5.02 14.02 7.03 14.02 9.52C14.02 12 12 14.02 9.52 14.02Z"/></symbol>
+<symbol id="i-receipt" viewBox="0 0 24 24"><path d="M19.5 3.52 18 2.02 16.5 3.52 15 2.02 13.5 3.52 12 2.02 10.5 3.52 9 2.02 7.5 3.52 6 2.02V15.98H3V18.98C3 20.67 4.36 21.98 6 21.98H18C19.64 21.98 21 20.67 21 18.98V2.02L19.5 3.52ZM15 20.02H6C5.44 20.02 5.02 19.55 5.02 18.98V18H15V20.02ZM18.98 18.98C18.98 19.55 18.56 20.02 18 20.02C17.44 20.02 17.02 19.55 17.02 18.98V15.98H8.02V5.02H18.98V18.98ZM9 6.98H15V9H9V6.98ZM15.98 6.98H18V9H15.98V6.98ZM9 9.98H15V12H9V9.98ZM15.98 9.98H18V12H15.98V9.98Z"/></symbol>
+<symbol id="i-ticket" viewBox="0 0 24 24"><path d="M21.98 9.98V6C21.98 4.88 21.09 3.98 20.02 3.98H3.98C2.91 3.98 2.02 4.88 2.02 6V9.98C3.09 9.98 3.98 10.92 3.98 12C3.98 13.08 3.09 14.02 2.02 14.02V18C2.02 19.08 2.91 20.02 3.98 20.02H20.02C21.09 20.02 21.98 19.08 21.98 18V14.02C20.91 14.02 20.02 13.08 20.02 12C20.02 10.92 20.91 9.98 21.98 9.98ZM20.02 8.53C18.8 9.23 18 10.55 18 12C18 13.45 18.8 14.77 20.02 15.47V18H3.98V15.47C5.2 14.77 6 13.45 6 12C6 10.5 5.2 9.23 4.03 8.53L3.98 6H20.02V8.53ZM11.02 15H12.98V17.02H11.02V15ZM11.02 11.02H12.98V12.98H11.02V11.02ZM11.02 6.98H12.98V9H11.02V6.98Z"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M20.02 2.02H3.98C2.91 2.02 2.02 2.91 2.02 3.98V21.98L6 18H20.02C21.09 18 21.98 17.11 21.98 15.98V3.98C21.98 2.91 21.09 2.02 20.02 2.02ZM20.02 15.98H6L3.98 18V3.98H20.02V15.98Z"/></symbol>
+<symbol id="i-tag" viewBox="0 0 24 24"><path d="M21.42 11.39 12.56 2.58C12.19 2.2 11.72 2.02 11.16 2.02H3.98C2.91 2.02 2.02 2.91 2.02 3.98V11.16C2.02 11.72 2.2 12.19 2.58 12.56L11.44 21.42C12.19 22.17 13.45 22.17 14.25 21.42L21.42 14.25C22.22 13.45 22.22 12.19 21.42 11.39ZM12.84 20.02 3.98 11.16V3.98H11.16L20.02 12.84L12.84 20.02ZM5.02 6.52C5.02 5.67 5.67 5.02 6.52 5.02C7.31 5.02 8.02 5.67 8.02 6.52C8.02 7.31 7.31 8.02 6.52 8.02C5.67 8.02 5.02 7.31 5.02 6.52Z"/></symbol>
+<symbol id="i-code" viewBox="0 0 24 24"><path d="M20.02 3.98H3.98C2.91 3.98 2.02 4.92 2.02 6V18C2.02 19.08 2.91 20.02 3.98 20.02H20.02C21.09 20.02 21.98 19.08 21.98 18V6C21.98 4.92 21.09 3.98 20.02 3.98ZM20.02 18H3.98V8.02H20.02V18ZM18 17.02H12V15H18V17.02ZM7.5 17.02 6.09 15.61 8.67 12.98 6.09 10.41 7.5 9 11.48 12.98 7.5 17.02Z"/></symbol>
+<symbol id="i-place" viewBox="0 0 24 24"><path d="M12 12C10.92 12 9.98 11.11 9.98 9.98C9.98 8.91 10.92 8.02 12 8.02C13.08 8.02 14.02 8.91 14.02 9.98C14.02 11.11 13.08 12 12 12ZM18 10.22C18 6.56 15.33 3.98 12 3.98C8.67 3.98 6 6.56 6 10.22C6 12.56 7.97 15.66 12 19.36C16.03 15.66 18 12.56 18 10.22ZM12 2.02C16.22 2.02 20.02 5.2 20.02 10.22C20.02 13.5 17.34 17.44 12 21.98C6.66 17.44 3.98 13.5 3.98 10.22C3.98 5.2 7.78 2.02 12 2.02Z"/></symbol>
+<symbol id="i-plane" viewBox="0 0 24 24"><path d="M21.98 15.98V14.02L13.5 9V3.52C13.5 2.67 12.84 2.02 12 2.02C11.16 2.02 10.5 2.67 10.5 3.52V9L2.02 14.02V15.98L10.5 13.5V18.98L8.02 20.48V21.98L12 21L15.98 21.98V20.48L13.5 18.98V13.5L21.98 15.98Z"/></symbol>
+<symbol id="i-cloud" viewBox="0 0 24 24"><path d="M19.36 10.03C18.66 6.61 15.66 3.98 12 3.98C10.5 3.98 9.14 4.45 7.97 5.16L9.47 6.61C10.22 6.23 11.06 6 12 6C15.05 6 17.48 8.44 17.48 11.48V12H18.98C20.67 12 21.98 13.36 21.98 15C21.98 16.12 21.38 17.11 20.44 17.62L21.89 19.08C23.16 18.14 24 16.69 24 15C24 12.38 21.94 10.22 19.36 10.03ZM3 5.25 5.77 8.02C2.58 8.16 0 10.78 0 14.02C0 17.3 2.67 20.02 6 20.02H17.72L19.73 21.98L21 20.72L4.27 3.98L3 5.25ZM7.73 9.98 15.75 18H6C3.8 18 2.02 16.22 2.02 14.02C2.02 11.81 3.8 9.98 6 9.98H7.73Z"/></symbol>
+<symbol id="i-shots" viewBox="0 0 24 24"><path d="M3 5.02V9H5.02V5.02H9V3H5.02C3.89 3 3 3.89 3 5.02ZM5.02 15H3V18.98C3 20.11 3.89 21 5.02 21H9V18.98H5.02V15ZM18.98 18.98H15V21H18.98C20.11 21 21 20.11 21 18.98V15H18.98V18.98ZM18.98 3H15V5.02H18.98V9H21V5.02C21 3.89 20.11 3 18.98 3Z"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path d="M18.98 9 20.25 6.23 23.02 5.02 20.25 3.75 18.98 0.98 17.77 3.75 15 5.02 17.77 6.23 18.98 9ZM11.48 9.52 9 3.98 6.52 9.52 0.98 12 6.52 14.48 9 20.02 11.48 14.48 17.02 12 11.48 9.52ZM18.98 15 17.77 17.77 15 18.98 17.77 20.25 18.98 23.02 20.25 20.25 23.02 18.98 20.25 17.77 18.98 15Z"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 17.25 18.19 21 16.55 13.97 21.98 9.23 14.81 8.62 12 2.02 9.19 8.62 2.02 9.23 7.45 13.97 5.81 21 12 17.25Z"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M18 15V18H6V15H3.98V18C3.98 19.08 4.92 20.02 6 20.02H18C19.08 20.02 20.02 19.08 20.02 18V15H18ZM17.02 11.02 15.61 9.61 12.98 12.19V3.98H11.02V12.19L8.39 9.61L6.98 11.02L12 15.98L17.02 11.02Z"/></symbol>
+</svg>
+
+<i class="edge"></i>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#top"><svg viewBox="28 22 56 56" aria-hidden="true"><use href="#mark"/></svg>Snapgist</a>
+  <nav aria-label="Sections">
+    <a href="#video"><span class="en">How it works</span><span class="bn" lang="bn">যেভাবে কাজ করে</span></a>
+    <a href="#features"><span class="en">Features</span><span class="bn" lang="bn">ফিচার</span></a>
+    <a href="#privacy"><span class="en">Privacy</span><span class="bn" lang="bn">গোপনীয়তা</span></a>
+    <a href="#get"><span class="en">Get the app</span><span class="bn" lang="bn">অ্যাপ নিন</span></a>
+  </nav>
+  <div class="langs" role="group" aria-label="Language">
+    <button type="button" data-lang="en">English</button>
+    <button type="button" data-lang="bn" lang="bn">বাংলা</button>
+  </div>
+  <a class="btn cta" href="#get"><span class="en">Get the app</span><span class="bn" lang="bn">অ্যাপ নিন</span></a>
+</div></header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div class="pitch">
+      <h1><span class="en">Keep the information,<br>delete the image.</span><span class="bn" lang="bn">তথ্য থাকবে,<br>ছবি মুছে যাবে।</span></h1>
+      <p class="lead">
+        <span class="en">Snapgist is a mobile app that reads your screenshots. It saves what matters on small cards you can search. Then you can delete the images.</span>
+        <span class="bn" lang="bn">স্ন্যাপজিস্ট একটি মোবাইল অ্যাপ, যা আপনার স্ক্রিনশট পড়ে। দরকারি তথ্য ছোট ছোট কার্ডে সেভ করে রাখে, পরে খুঁজলেই পাবেন। তারপর ছবিগুলো মুছে ফেলতে পারেন।</span>
+      </p>
+      <p class="actions">
+        <a class="btn" href="#get"><span class="en">Get it for Android</span><span class="bn" lang="bn">অ্যান্ড্রয়েডে নিন</span></a>
+        <a class="btn line" href="#video"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg><span class="en">Watch the video</span><span class="bn" lang="bn">ভিডিও দেখুন</span></a>
+      </p>
+      <p class="facts"><span class="en">Works offline. No account. Bangla and English.</span><span class="bn" lang="bn">অফলাইনে&nbsp;চলে। অ্যাকাউন্ট&nbsp;লাগে&nbsp;না। বাংলা&nbsp;ও&nbsp;ইংরেজি।</span></p>
+    </div>
+    <div class="stage" id="stage" aria-hidden="true">
+      <div class="phone en"><div class="screen">
+        <div class="view"><img src="media/home-en.webp" width="720" height="759" loading="lazy" alt=""><img class="list" src="media/list-en.webp" width="720" height="617" loading="lazy" alt=""><img class="tabs" src="media/bar-en.webp" width="720" height="167" loading="lazy" alt=""></div>
+        <img class="new" src="media/new-en.webp" width="667" height="195" loading="lazy" alt="">
+      </div></div>
+      <div class="phone bn"><div class="screen">
+        <div class="view"><img src="media/home-bn.webp" width="720" height="759" loading="lazy" alt=""><img class="list" src="media/list-bn.webp" width="720" height="617" loading="lazy" alt=""><img class="tabs" src="media/bar-bn.webp" width="720" height="167" loading="lazy" alt=""></div>
+        <img class="new" src="media/new-bn.webp" width="667" height="195" loading="lazy" alt="">
+      </div></div>
+      <div class="shot"><img src="media/shot.webp" width="540" height="960" alt=""><div class="lit"><img src="media/shot-read.webp" width="540" height="960" alt=""></div><i class="beam"></i></div>
+    </div>
+  </div>
+</section>
+
+<section class="film wrap" id="video">
+  <h2><span class="en">How it works</span><span class="bn" lang="bn">যেভাবে কাজ করে</span></h2>
+  <div class="player">
+    <video muted loop playsinline preload="none" id="promo"><source src="media/promo-wide.mp4" type="video/mp4"></video>
+    <button type="button" id="promo-sound" data-on="false">
+      <svg class="i" aria-hidden="true"><use href="#i-mute"/></svg>
+      <span class="when-paused"><span class="en">Sound on</span><span class="bn" lang="bn">শব্দ চালু</span></span><span class="when-playing"><span class="en">Sound off</span><span class="bn" lang="bn">শব্দ বন্ধ</span></span>
+    </button>
+    <button type="button" id="promo-button" data-on="false">
+      <svg class="i" aria-hidden="true"><use href="#i-play"/></svg>
+      <span class="when-paused"><span class="en">Play</span><span class="bn" lang="bn">চালান</span></span><span class="when-playing"><span class="en">Pause</span><span class="bn" lang="bn">থামান</span></span>
+    </button>
+  </div>
+  <ol class="steps" id="steps">
+    <li><button type="button" data-at="4"><i class="bar"></i><b><span class="en">It reads</span><span class="bn" lang="bn">পড়ে</span></b><span class="en">Open the app, and it reads your screenshots by itself.</span><span class="bn" lang="bn">অ্যাপ খুললেই নিজে থেকে স্ক্রিনশট পড়ে নেয়।</span></button></li>
+    <li><button type="button" data-at="11"><i class="bar"></i><b><span class="en">You find</span><span class="bn" lang="bn">খুঁজে পান</span></b><span class="en">Every screenshot is now a card. Look for a word, a name or an amount.</span><span class="bn" lang="bn">প্রতিটি স্ক্রিনশট এখন একটি কার্ড। শব্দ, নাম বা টাকার পরিমাণ লিখে খুঁজুন।</span></button></li>
+    <li><button type="button" data-at="22"><i class="bar"></i><b><span class="en">The images go</span><span class="bn" lang="bn">ছবি মুছে দিন</span></b><span class="en">Delete the ones you no longer need. The cards stay.</span><span class="bn" lang="bn">যেগুলো আর লাগবে না, মুছে ফেলুন। কার্ড থেকে যায়।</span></button></li>
+  </ol>
+</section>
+
+<section class="wrap" id="features">
+  <h2><span class="en">What it does for you</span><span class="bn" lang="bn">আপনার জন্য যা করে</span></h2>
+  <ul class="features">
+    <li class="green">
+      <div><h3><span class="en">Reads your screenshots</span><span class="bn" lang="bn">স্ক্রিনশট পড়ে</span></h3><p><span class="en">Payments, tickets, chats, prices, addresses and more. In Bangla and in English.</span><span class="bn" lang="bn">পেমেন্ট, টিকিট, চ্যাট, দাম, ঠিকানা, আরও অনেক কিছু। বাংলা আর ইংরেজি, দুই ভাষাতেই।</span></p></div>
+      <div class="peek"><img class="en" src="media/see-reads-en.webp" width="720" height="800" loading="lazy" alt="The first scan: 30 screenshots, sorted into chats, payments, tickets and more"><img class="bn" src="media/see-reads-bn.webp" width="720" height="800" loading="lazy" alt="প্রথমবার পড়া: ৩০টি স্ক্রিনশট, চ্যাট, পেমেন্ট, টিকিট আর অন্য ভাগে সাজানো" lang="bn"></div>
+    </li>
+    <li class="low">
+      <div><h3><span class="en">Asks when it is not sure</span><span class="bn" lang="bn">নিশ্চিত না হলে জিজ্ঞেস করে</span></h3><p><span class="en">It shows the exact spot on the screenshot, and you say if it is right.</span><span class="bn" lang="bn">স্ক্রিনশটের ঠিক জায়গাটা দেখায়। ঠিক আছে কি না, আপনি বলেন।</span></p></div>
+      <div class="peek"><img class="en" src="media/see-asks-en.webp" width="720" height="800" loading="lazy" alt="A transaction ID, lit up on the screenshot, with the question “Is this right?”"><img class="bn" src="media/see-asks-bn.webp" width="720" height="800" loading="lazy" alt="স্ক্রিনশটে আলো করা একটি ট্রানজেকশন আইডি, নিচে প্রশ্ন “এটা কি ঠিক?”" lang="bn"></div>
+    </li>
+    <li class="mint">
+      <div><h3><span class="en">Finds what you need</span><span class="bn" lang="bn">দরকারি জিনিস খুঁজে দেয়</span></h3><p><span class="en">Type a word, a name, a month or an amount.</span><span class="bn" lang="bn">শব্দ, নাম, মাস বা টাকার পরিমাণ লিখলেই হয়।</span></p></div>
+      <div class="peek"><img class="en" src="media/see-finds-en.webp" width="720" height="800" loading="lazy" alt="A search for “Over ৳1,000”, with the cards it found"><img class="bn" src="media/see-finds-bn.webp" width="720" height="800" loading="lazy" alt="“১,০০০ টাকার বেশি” লিখে খোঁজা, নিচে পাওয়া কার্ডগুলো" lang="bn"></div>
+    </li>
+    <li class="mint low">
+      <div><h3><span class="en">Clears out old images</span><span class="bn" lang="bn">পুরোনো ছবি সরায়</span></h3><p><span class="en">Pick the ones that can go. Your phone asks once more before anything is deleted.</span><span class="bn" lang="bn">যেগুলো মুছবেন বেছে নিন। মোছার আগে ফোন আরেকবার জিজ্ঞেস করে।</span></p></div>
+      <div class="peek"><img class="en" src="media/see-clears-en.webp" width="720" height="800" loading="lazy" alt="Chosen screenshots and the button that deletes them"><img class="bn" src="media/see-clears-bn.webp" width="720" height="800" loading="lazy" alt="বেছে নেওয়া স্ক্রিনশট আর মোছার বোতাম" lang="bn"></div>
+    </li>
+    <li>
+      <div><h3><span class="en">Keeps the information</span><span class="bn" lang="bn">তথ্য রেখে দেয়</span></h3><p><span class="en">The image is gone, the card stays: amount, number, date and text.</span><span class="bn" lang="bn">ছবি মুছে গেলেও কার্ড থাকে: টাকার পরিমাণ, নম্বর, তারিখ আর লেখা।</span></p></div>
+      <div class="peek"><img class="en" src="media/see-keeps-en.webp" width="720" height="800" loading="lazy" alt="The card of a deleted screenshot, stamped “Info saved”"><img class="bn" src="media/see-keeps-bn.webp" width="720" height="800" loading="lazy" alt="মুছে ফেলা স্ক্রিনশটের কার্ড, “তথ্য আছে” সিল দেওয়া" lang="bn"></div>
+    </li>
+    <li class="night low">
+      <div><h3><span class="en">Locks private things away</span><span class="bn" lang="bn">ব্যক্তিগত জিনিস তালাবদ্ধ রাখে</span></h3><p><span class="en">IDs and one-time codes go into a vault, behind the lock of your phone.</span><span class="bn" lang="bn">আইডি আর ওটিপি কোড থাকে ভল্টে, ফোনের লকের পেছনে।</span></p></div>
+      <div class="peek"><img class="en" src="media/see-locks-en.webp" width="720" height="800" loading="lazy" alt="The locked vault"><img class="bn" src="media/see-locks-bn.webp" width="720" height="800" loading="lazy" alt="তালাবদ্ধ ভল্ট" lang="bn"></div>
+    </li>
+  </ul>
+  <ul class="extras">
+    <li><svg class="i" aria-hidden="true"><use href="#i-star"/></svg><h3><span class="en">Keep your favourites</span><span class="bn" lang="bn">প্রিয় ছবি থাকে</span></h3><p><span class="en">Star an image, and it is never offered for deletion.</span><span class="bn" lang="bn">তারকা দিলে সেই ছবি আর মুছতে বলে না।</span></p></li>
+    <li><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><h3><span class="en">Take your cards with you</span><span class="bn" lang="bn">কার্ড সঙ্গে নিন</span></h3><p><span class="en">Save them as a CSV or JSON file.</span><span class="bn" lang="bn">CSV বা JSON ফাইল হিসেবে সেভ করুন।</span></p></li>
+    <li><svg class="i" aria-hidden="true"><use href="#i-spark"/></svg><h3><span class="en">AI, if you want it</span><span class="bn" lang="bn">চাইলে এআই</span></h3><p><span class="en">Short summaries and more details, made on the phone. One 2.6&nbsp;GB download.</span><span class="bn" lang="bn">ছোট সারাংশ আর আরও তথ্য, ফোনের ভেতরেই। একবার ২.৬&nbsp;GB ডাউনলোড।</span></p></li>
+    <li><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><h3><span class="en">Search by meaning</span><span class="bn" lang="bn">অর্থ বুঝে খোঁজা</span></h3><p><span class="en">Finds a card even with other words. One 165&nbsp;MB download.</span><span class="bn" lang="bn">অন্য শব্দে লিখলেও খুঁজে দেয়। একবার ১৬৫&nbsp;MB ডাউনলোড।</span></p></li>
+  </ul>
+</section>
+
+<section class="find wrap" id="find">
+  <h2><span class="en">Try the search</span><span class="bn" lang="bn">নিজে খুঁজে দেখুন</span></h2>
+  <p class="lead"><span class="en">Pick a question, or type your own. There are 18 sample cards here.</span><span class="bn" lang="bn">একটি প্রশ্ন বেছে নিন, অথবা নিজে লিখুন। এখানে ১৮টি নমুনা কার্ড আছে।</span></p>
+  <div class="moments" id="moments">
+    <button type="button"><span class="en">The shop asks for your transaction ID</span><span class="bn" lang="bn">দোকানে ট্রানজেকশন আইডি চাইল</span></button>
+    <button type="button"><span class="en">At the counter: which seat, what time?</span><span class="bn" lang="bn">কাউন্টারে: কোন সিট, কটায় বাস?</span></button>
+    <button type="button"><span class="en">What did they ask me to bring?</span><span class="bn" lang="bn">কী যেন আনতে বলেছিল?</span></button>
+    <button type="button"><span class="en">Where did the big payments go?</span><span class="bn" lang="bn">বড় খরচগুলো কোথায় হলো?</span></button>
+  </div>
+  <div class="finder">
+    <form role="search" id="search">
+      <label class="field"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><input type="search" id="query" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="Search the sample cards"></label>
+    </form>
+    <p class="said" id="said" role="status"></p>
+    <ul class="cards" id="cards"></ul>
+  </div>
+</section>
+
+<section class="privacy" id="privacy">
+  <svg class="i flight" aria-hidden="true"><use href="#i-plane"/></svg>
+  <div class="wrap">
+    <div>
+      <h2><span class="en">Everything stays on your phone</span><span class="bn" lang="bn">সবকিছু থাকে আপনার ফোনেই</span></h2>
+      <button type="button" role="switch" aria-checked="false" id="plane">
+        <span class="track"><svg class="i" aria-hidden="true"><use href="#i-plane"/></svg></span>
+        <span class="en">Airplane mode</span><span class="bn" lang="bn">এয়ারপ্লেন মোড</span>
+      </button>
+      <p class="lead" role="status">
+        <span class="off"><span class="en">Go on, switch the internet off.</span><span class="bn" lang="bn">চালু করে দেখুন, ইন্টারনেট বন্ধ হয়ে যাক।</span></span>
+        <span class="on"><span class="en">Nothing changed. Snapgist works without the internet.</span><span class="bn" lang="bn">কিছুই বদলায়নি। স্ন্যাপজিস্ট ইন্টারনেট ছাড়াই চলে।</span></span>
+      </p>
+    </div>
+    <ul>
+      <li><svg class="i" aria-hidden="true"><use href="#i-plane"/></svg><h3><span class="en">No internet needed</span><span class="bn" lang="bn">ইন্টারনেট লাগে না</span></h3><p><span class="en">It reads, finds and cleans up offline.</span><span class="bn" lang="bn">অফলাইনেই পড়ে, খোঁজে আর পরিষ্কার করে।</span></p></li>
+      <li><svg class="i" aria-hidden="true"><use href="#i-cloud"/></svg><h3><span class="en">Nothing is sent</span><span class="bn" lang="bn">কিছুই পাঠানো হয় না</span></h3><p><span class="en">No account, no ads, no tracking. The only downloads are the AI models, if you ask for them.</span><span class="bn" lang="bn">অ্যাকাউন্ট, বিজ্ঞাপন বা ট্র্যাকিং নেই। ডাউনলোড শুধু এআই মডেল, তা-ও আপনি চাইলে।</span></p></li>
+      <li><svg class="i" aria-hidden="true"><use href="#i-shots"/></svg><h3><span class="en">Screenshots only</span><span class="bn" lang="bn">শুধু স্ক্রিনশট</span></h3><p><span class="en">Your other photos are never opened.</span><span class="bn" lang="bn">অন্য কোনো ছবি খোলা হয় না।</span></p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="faq wrap">
+  <h2><span class="en">Good to know</span><span class="bn" lang="bn">জেনে রাখুন</span></h2>
+  <div>
+    <details><summary><span class="en">Which phones does it run on?</span><span class="bn" lang="bn">কোন ফোনে চলে?</span></summary><p><span class="en">Android 11 or later, on a 64-bit ARM phone. The iPhone app will come through the App Store.</span><span class="bn" lang="bn">অ্যান্ড্রয়েড ১১ বা তার পরের ৬৪-বিট ARM ফোনে। আইফোনের অ্যাপ আসবে অ্যাপ স্টোরে।</span></p></details>
+    <details><summary><span class="en">Can I get a deleted image back?</span><span class="bn" lang="bn">মুছে ফেলা ছবি কি ফেরত পাব?</span></summary><p><span class="en">On Android, yes, for 30 days. Deleted images wait in the trash of your gallery, unless you turn that off in the settings. They use space until the trash is emptied. The card stays either way.</span><span class="bn" lang="bn">অ্যান্ড্রয়েডে ৩০ দিন পর্যন্ত পাবেন। সেটিংসে বন্ধ না করলে ছবিগুলো গ্যালারির ট্র্যাশে থাকে, আর ট্র্যাশ খালি না করা পর্যন্ত জায়গা নেয়। কার্ড সব সময়ই থেকে যায়।</span></p></details>
+    <details><summary><span class="en">Can it read something wrong?</span><span class="bn" lang="bn">ভুল পড়তে পারে কি?</span></summary><p><span class="en">Yes, it can. That is why it reads each image with facts twice, marks what it doubts and shows where every fact came from. You can correct any of them.</span><span class="bn" lang="bn">পারে। তাই তথ্য আছে এমন ছবি দুবার পড়ে, সন্দেহ হলে চিহ্ন দেয়, আর কোন তথ্য কোথা থেকে এসেছে তা দেখায়। যেকোনোটি আপনি ঠিক করে দিতে পারেন।</span></p></details>
+    <details><summary><span class="en">What does it do with my other photos?</span><span class="bn" lang="bn">আমার অন্য ছবিগুলোর কী হয়?</span></summary><p><span class="en">Nothing. Snapgist only looks at screenshots.</span><span class="bn" lang="bn">কিছুই না। স্ন্যাপজিস্ট শুধু স্ক্রিনশট দেখে।</span></p></details>
+    <details id="faq-apk"><summary><span class="en">Why does Android ask before installing it?</span><span class="bn" lang="bn">ইনস্টলের আগে অ্যান্ড্রয়েড অনুমতি চায় কেন?</span></summary><p><span class="en">Android asks once before it installs any app that does not come from a store. Allow it for your browser. You can turn it off again afterwards.</span><span class="bn" lang="bn">স্টোরের বাইরের যেকোনো অ্যাপের জন্যই অ্যান্ড্রয়েড একবার অনুমতি চায়। আপনার ব্রাউজারের জন্য অনুমতি দিন। পরে আবার বন্ধ করে দিতে পারেন।</span></p></details>
+  </div>
+</section>
+
+<section class="get" id="get">
+  <div class="wrap">
+    <div>
+      <h2><span class="en">Get Snapgist</span><span class="bn" lang="bn">স্ন্যাপজিস্ট নিন</span></h2>
+      <ol class="how">
+        <li><span class="en">Open this page on your phone and download the Android app.</span><span class="bn" lang="bn">ফোনে এই পেজ খুলে অ্যান্ড্রয়েড অ্যাপটি ডাউনলোড করুন।</span></li>
+        <li><span class="en">Tap the file. Android asks once to allow installs from your browser.</span><span class="bn" lang="bn">ফাইলে চাপ দিন। অ্যান্ড্রয়েড একবার ব্রাউজার থেকে ইনস্টলের অনুমতি চাইবে।</span></li>
+        <li><span class="en">Open Snapgist and let it read.</span><span class="bn" lang="bn">স্ন্যাপজিস্ট খুলুন, পড়তে দিন।</span></li>
+      </ol>
+      <p class="terms"><span class="en">By installing Snapgist you accept the <a href="terms.html">terms and conditions</a>. The <a href="privacy.html">privacy policy</a> says what happens to your data.</span><span class="bn" lang="bn">ইনস্টল করলে আপনি <a href="terms.html">শর্তাবলি</a> মেনে নিচ্ছেন। আপনার তথ্যের কী হয়, লেখা আছে <a href="privacy.html">প্রাইভেসি পলিসিতে</a>।</span></p>
+    </div>
+    <div class="till">
+      <i class="slot"></i>
+      <div class="paper"><div class="slip">
+        <svg class="mark" viewBox="28 22 56 56" aria-hidden="true"><use href="#mark"/></svg>
+        <p class="name">Snapgist</p>
+        <p class="promise"><span class="en">Keep the information, delete the image.</span><span class="bn" lang="bn">তথ্য থাকবে, ছবি মুছে যাবে।</span></p>
+        <ul>
+          <li id="android"><div><b><span class="en">Android</span><span class="bn" lang="bn">অ্যান্ড্রয়েড</span></b><small></small></div><a class="btn green" href="snapgist-1.0.0.apk" download><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><span class="en">Download</span><span class="bn" lang="bn">ডাউনলোড</span></a></li>
+          <li id="googlePlay"><div><b>Google Play</b></div><span class="soon"><span class="en">Coming soon</span><span class="bn" lang="bn">শিগগিরই আসছে</span></span></li>
+          <li id="appStore"><div><b>App Store</b></div><span class="soon"><span class="en">Coming soon</span><span class="bn" lang="bn">শিগগিরই আসছে</span></span></li>
+        </ul>
+      </div></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><span class="en">The screens show invented sample data. Other app names belong to their owners.</span><span class="bn" lang="bn">স্ক্রিনগুলোতে বানানো নমুনা তথ্য দেখানো হয়েছে। অন্য অ্যাপের নামগুলো তাদের মালিকদের।</span></p>
+    <p><a href="privacy.html"><span class="en">Privacy policy</span><span class="bn" lang="bn">প্রাইভেসি পলিসি</span></a><a href="terms.html"><span class="en">Terms and conditions</span><span class="bn" lang="bn">শর্তাবলি</span></a></p>
+  </div>
+</footer>
+</body>
+</html>
