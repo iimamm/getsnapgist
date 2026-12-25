@@ -20,7 +20,7 @@ GitHub Pages is free for public repositories. For a private one it needs a paid 
 **From this repository, if it is public or on a paid plan**
 1. Push.
 2. Once: Settings, Pages, Source: **GitHub Actions**.
-3. Actions, **landing page**, **Run workflow**. Do this again after every change; a push alone publishes nothing.
+3. Actions, **landing page**, **Run workflow**. Do this again after every change; a push alone publishes nothing. This way the page has no app to download, because this repository holds no APK.
 
 **From a repository of its own**, which keeps this one private
 1. Copy everything in this folder into a new public repository.
@@ -30,7 +30,7 @@ GitHub Pages is free for public repositories. For a private one it needs a paid 
 GitHub asks sites to stay under 100 GB a month. That is about 1,800 downloads of the app.
 
 ## A new version of the app
-Put the new APK here, where Git ignores it, delete the old one, and change its name in `links.js`. The page reads the version from the name and the size from the file.
+The app is published in one place: the folder `release` of the page's own repository, [getsnapgist](https://github.com/iimamm/getsnapgist). Put the new APK there and change its name in `links.js` and `index.html`, here and there. This repository ignores APK files. The page reads the version from the name and the size from the file.
 
 ## Change it
 - **Words:** both languages stand next to each other in the HTML files, as `en` and `bn`. Adding `?lang=bn` to the address opens a page in Bangla.
