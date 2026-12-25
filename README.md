@@ -6,7 +6,7 @@ One page in English and Bangla, for phones and computers, with the privacy polic
 | What | Where |
 | :-- | :-- |
 | Your email address, now `demo@gmail.com` | One line near the end of [privacy.html](privacy.html) and of [terms.html](terms.html) |
-| The address of the page, for the links in the app | `website` in [apps/mobile/lib/main.dart](../mobile/lib/main.dart). Until then the app says "This page is not online yet" |
+| The address of the page, for the links in the app, now `https://iimamm.github.io/getsnapgist` | `website` in [apps/mobile/lib/main.dart](../mobile/lib/main.dart) |
 | The date at the top of both legal pages | Change it whenever their text changes |
 
 The two pages describe what the code of the app does, in plain words. No lawyer has checked them.
@@ -24,13 +24,13 @@ GitHub Pages is free for public repositories. For a private one it needs a paid 
 
 **From a repository of its own**, which keeps this one private
 1. Copy everything in this folder into a new public repository.
-2. In `index.html`, replace `__SITE__` with the address of the page, such as `https://name.github.io/repository`. The picture shown when someone shares the link needs it.
+2. If the address changes, change it in `index.html` too. The picture shown when someone shares the link needs it.
 3. Push, then Settings, Pages, Deploy from a branch: `main`, `/ (root)`.
 
-GitHub asks sites to stay under 100 GB a month. That is about 1,300 downloads of the app.
+GitHub asks sites to stay under 100 GB a month. That is about 1,800 downloads of the app.
 
 ## A new version of the app
-Put the new APK here, delete the old one, and change its name in `links.js`. The page reads the version from the name and the size from the file.
+Put the new APK here, where Git ignores it, delete the old one, and change its name in `links.js`. The page reads the version from the name and the size from the file.
 
 ## Change it
 - **Words:** both languages stand next to each other in the HTML files, as `en` and `bn`. Adding `?lang=bn` to the address opens a page in Bangla.
