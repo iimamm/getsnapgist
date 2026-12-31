@@ -12,21 +12,24 @@
   unicode-range: U+0964-0965, U+0980-09FF, U+200C-200D, U+25CC;
 }
 
-/* The colours of apps/mobile/lib/ui/tokens.dart. Gold only lights up what was read. */
 :root {
   color-scheme: light;
   --desk: #f4f2ea;
   --paper: #fff;
+  --case: #0f1715;
   --ink: #17211d;
   --soft: #59635e;
   --line: #dfdcd0;
   --brand: #0b5d4e;
+  --light: #14806c;
   --deep: #0a4a3e;
+  --depth: #083a31;
   --mint: #bfe3d8;
+  --mist: #d5efe7;
   --pale: #d9f0e7;
   --gold: #ffc857;
   --night: #0f1513;
-  --green: linear-gradient(150deg, #14806c, #0a4a3e);
+  --green: linear-gradient(150deg, var(--light), var(--deep));
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   --shadow: 0 10px 26px rgba(60, 50, 20, 0.1);
   --gap: clamp(72px, 9vw, 128px);
@@ -44,17 +47,13 @@ html {
 }
 body {
   /* Safari on the iPhone carries this colour up behind the clock. The page itself lies on "main". */
-  background: #14806c;
+  background: var(--light);
   color: var(--ink);
   font: 400 1.0625rem/1.55 "Anek", "Noto Sans Bengali", system-ui, sans-serif;
   overflow-x: clip;
 }
 main {
   background: var(--desk);
-}
-html[lang="en"] .bn,
-html[lang="bn"] .en {
-  display: none;
 }
 img,
 video,
@@ -107,9 +106,6 @@ h3 {
   font-size: 1.6rem;
   line-height: 1.15;
 }
-:is(h1, h2, h3) .bn {
-  line-height: 1.46;
-}
 p {
   text-wrap: pretty;
 }
@@ -160,7 +156,6 @@ p {
   color: #fff;
 }
 
-/* A coloured part of the page ends like a torn slip. */
 .hero::after,
 .privacy::after {
   content: "";
@@ -170,7 +165,6 @@ p {
   background: conic-gradient(from -45deg at 50% 100%, #0000 90deg, var(--desk) 0) 0 0 / 26px 14px;
 }
 
-/* Top: once this edge has left the window, the bar gets its ground. */
 .edge {
   position: absolute;
   top: 0;
@@ -215,11 +209,8 @@ p {
   width: 44px;
   height: 44px;
 }
-.plain .langs {
-  margin-left: auto;
-}
 .top nav {
-  margin-inline: auto;
+  margin-left: auto;
   display: flex;
   gap: 28px;
 }
@@ -233,22 +224,6 @@ p {
   text-underline-offset: 6px;
   text-decoration-thickness: 2px;
 }
-.langs {
-  display: flex;
-  padding: 4px;
-  border-radius: 40px;
-  background: rgba(0, 0, 0, 0.2);
-}
-.langs button {
-  min-height: 40px;
-  padding: 0 16px;
-  border-radius: 40px;
-  font-weight: 600;
-}
-.langs [aria-pressed="true"] {
-  background: #fff;
-  color: var(--deep);
-}
 .cta {
   display: none;
   margin-left: auto;
@@ -257,8 +232,7 @@ p {
   font-size: 1.02rem;
 }
 
-/* Hero: a screenshot is read, its card lands in the app, the image goes. One round takes 9 seconds.
-   Distances are lengths, not percentages: those would make Chrome move everything on the busy main thread. */
+/* Distances are lengths: percentages would make Chrome move everything on the busy main thread. */
 .hero {
   position: relative;
   overflow: hidden;
@@ -287,7 +261,7 @@ p {
 }
 .pitch .facts {
   margin-top: 22px;
-  color: #d5efe7;
+  color: var(--mist);
   font-weight: 500;
 }
 .stage {
@@ -304,11 +278,11 @@ p {
   width: calc(var(--screen) + 18px);
   padding: 9px 9px 0;
   border-radius: 40px 40px 0 0;
-  background: #0f1715;
+  background: var(--case);
   box-shadow: 0 30px 70px rgba(4, 30, 24, 0.5);
   isolation: isolate;
 }
-/* The screen is 1080 by 2150 of its own points; the parts lie where they are in the app. */
+/* 1080 by 2150 points of its own: the parts lie where they are in the app. */
 .screen {
   position: relative;
   aspect-ratio: 1080 / 2150;
@@ -480,7 +454,6 @@ p {
   }
 }
 
-/* Film */
 .film {
   padding-top: var(--gap);
 }
@@ -528,7 +501,7 @@ p {
 .steps {
   counter-reset: step;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 28px;
   margin-top: 30px;
 }
@@ -571,11 +544,7 @@ p {
   counter-increment: step;
   content: counter(step) ". ";
 }
-html[lang="bn"] .steps b::before {
-  content: counter(step, bengali) ". ";
-}
 
-/* Features: the text, and the screen of the app it is about */
 #features {
   padding-top: var(--gap);
 }
@@ -598,6 +567,23 @@ html[lang="bn"] .steps b::before {
 .features .low {
   flex-direction: column-reverse;
   padding-block: 0 32px;
+}
+.features .wide {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  align-items: center;
+  gap: 60px;
+  padding-inline: 60px;
+}
+.wide > div:first-child {
+  flex: 1;
+  padding-bottom: 32px;
+}
+.wide h3 {
+  font-size: 2.4rem;
+}
+.wide p {
+  max-width: 30em;
 }
 .features p {
   margin-top: 8px;
@@ -623,7 +609,7 @@ html[lang="bn"] .steps b::before {
   margin-inline: auto;
   padding: 8px 8px 0;
   border-radius: 34px 34px 0 0;
-  background: #0f1715;
+  background: var(--case);
 }
 .night .peek {
   background: #2a3531;
@@ -641,7 +627,7 @@ html[lang="bn"] .steps b::before {
 }
 .extras {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 28px 32px;
   margin-top: 48px;
 }
@@ -659,7 +645,6 @@ html[lang="bn"] .steps b::before {
   color: var(--soft);
 }
 
-/* A card of the app, in a list: a torn receipt, a punched ticket, a bubble, a price tag */
 .card {
   position: relative;
   min-height: 108px;
@@ -788,7 +773,6 @@ html[lang="bn"] .steps b::before {
   --line: #313b37;
 }
 
-/* Find */
 .find {
   padding-block: var(--gap);
   display: grid;
@@ -893,7 +877,7 @@ html[lang="bn"] .steps b::before {
   align-content: start;
   min-height: 262px;
 }
-.cards.new li {
+.cards.dealt li {
   animation: deal 0.5s var(--ease) backwards;
   animation-delay: calc(var(--n) * 60ms);
 }
@@ -915,7 +899,6 @@ html[lang="bn"] .steps b::before {
   font-size: 1.4rem;
 }
 
-/* Privacy */
 .privacy {
   position: relative;
   overflow: hidden;
@@ -1016,7 +999,6 @@ html[lang="bn"] .steps b::before {
   margin-top: 3px;
 }
 
-/* Questions */
 .faq {
   display: grid;
   grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
@@ -1064,7 +1046,6 @@ details p {
   max-width: 40em;
 }
 
-/* Get */
 .get {
   background: var(--green);
   color: #fff;
@@ -1101,22 +1082,18 @@ details p {
   background: rgba(255, 255, 255, 0.16);
   font-weight: 700;
 }
-html[lang="bn"] .how li::before {
-  content: counter(step, bengali);
-}
 .terms {
   margin-top: 34px;
   max-width: 32em;
-  color: #d5efe7;
+  color: var(--mist);
 }
 .slot {
   display: block;
   height: 14px;
   border-radius: 14px;
-  background: #083a31;
+  background: var(--depth);
   box-shadow: inset 0 0 0 1.5px rgba(191, 227, 216, 0.35);
 }
-/* Only what has come out of the slot is seen. */
 .paper {
   margin: -7px 16px 0;
   padding-bottom: 80px;
@@ -1193,7 +1170,7 @@ html[lang="bn"] .how li::before {
 }
 
 footer {
-  background: #083a31;
+  background: var(--depth);
   color: var(--mint);
   padding-block: 30px;
 }
@@ -1209,7 +1186,6 @@ footer a {
   padding-block: 4px;
 }
 
-/* Privacy policy and terms */
 .legal {
   padding: 128px max(20px, 50% - 360px) var(--gap);
   font-size: 1.12rem;
@@ -1221,9 +1197,6 @@ footer a {
   margin-top: 40px;
   font-size: 1.5rem;
   line-height: 1.25;
-}
-.legal .bn :is(h1, h2) {
-  line-height: 1.46;
 }
 .legal p {
   margin-top: 12px;
@@ -1253,7 +1226,7 @@ footer a {
   font-size: 1.25rem;
 }
 
-/* What comes into view glides the last bit. It is never hidden, so nothing is ever waited for. */
+/* Moved, but never hidden, so nothing is ever waited for. */
 .wait {
   transform: translateY(44px);
 }
@@ -1277,12 +1250,8 @@ footer a {
   .top > .wrap {
     gap: 12px;
   }
-  .top nav,
-  .solid .langs {
+  .top nav {
     display: none;
-  }
-  .langs {
-    margin-left: auto;
   }
   .solid .cta {
     display: inline-flex;
@@ -1321,8 +1290,13 @@ footer a {
     top: 74px;
     border-radius: 16px;
   }
+  .steps,
   .features {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .features .wide {
+    gap: 30px;
+    padding-inline: 30px;
   }
   .extras {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1372,6 +1346,17 @@ footer a {
   .features li {
     padding-inline: 24px;
   }
+  .features .wide {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 26px;
+  }
+  .wide > div:first-child {
+    padding-bottom: 0;
+  }
+  .wide h3 {
+    font-size: 1.6rem;
+  }
   .extras {
     grid-template-columns: minmax(0, 1fr);
     gap: 20px;
@@ -1402,9 +1387,6 @@ footer a {
     width: 38px;
     height: 38px;
   }
-  .langs button {
-    padding: 0 11px;
-  }
   .paper {
     margin-inline: 8px;
   }
@@ -1429,7 +1411,7 @@ footer a {
   }
 }
 /* Without scripts the parts that need them stay away. */
-html:not(.js) :is(.find, .player button, .bar, .langs, #plane) {
+html:not(.js) :is(.find, .player button, .bar, #plane) {
   display: none;
 }
 html:not(.js) .top {

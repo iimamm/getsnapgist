@@ -1,28 +1,21 @@
 const $ = (q, root = document) => root.querySelector(q);
 const $$ = (q, root = document) => [...root.querySelectorAll(q)];
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const both = (en, bn) => `<span class="en">${en}</span><span class="bn" lang="bn">${bn}</span>`;
 const icon = (name) => `<svg class="i" aria-hidden="true"><use href="#i-${name}"/></svg>`;
-const bangla = (text) => String(text).replace(/\d/g, (d) => "০১২৩৪৫৬৭৮৯"[d]);
 const press = (buttons, on) => buttons.forEach((b) => b.setAttribute("aria-pressed", b === on));
-
-/* The bar at the top gets a ground once the page moves, and the hero plays only while it is in view */
 
 new IntersectionObserver(([edge]) => $(".top").classList.toggle("solid", !edge.isIntersecting)).observe($(".edge"));
 new IntersectionObserver(([stage]) => stage.target.classList.toggle("run", stage.isIntersecting), { threshold: 0.3 }).observe($("#stage"));
 
-/* Cards, as the app shows them in a list */
-
 const KINDS = {
-  payment: { icon: "receipt", shape: "torn", en: "Payment", bn: "পেমেন্ট", many: ["Payments", "পেমেন্ট"] },
-  ticket: { icon: "ticket", shape: "", en: "Ticket", bn: "টিকিট", many: ["Tickets", "টিকিট"] },
-  chat: { icon: "chat", shape: "bubble", en: "Chat", bn: "চ্যাট", many: ["Chats", "চ্যাট"] },
-  product: { icon: "tag", shape: "tag", en: "Shopping", bn: "কেনাকাটা", many: ["Shopping", "কেনাকাটা"] },
-  code: { icon: "code", shape: "dark", en: "Code", bn: "কোড", many: ["Code and errors", "কোড ও এরর"] },
-  place: { icon: "place", shape: "", en: "Place", bn: "ঠিকানা", many: ["Places and contacts", "ঠিকানা ও যোগাযোগ"] },
+  payment: { icon: "receipt", shape: "torn", name: "Payment", many: "Payments" },
+  ticket: { icon: "ticket", shape: "", name: "Ticket", many: "Tickets" },
+  chat: { icon: "chat", shape: "bubble", name: "Chat", many: "Chats" },
+  product: { icon: "tag", shape: "tag", name: "Shopping", many: "Shopping" },
+  code: { icon: "code", shape: "dark", name: "Code", many: "Code and errors" },
+  place: { icon: "place", shape: "", name: "Place", many: "Places and contacts" },
 };
 
-// What the app made of the sample screenshots, newest first. "text" is what it read.
 const CARDS = [
   { id: "prod_shoe", type: "product", amount: 3200, sub: "Running Shoes, navy", text: "Running Shoes, navy ৳3,200 In stock Delivery in 3 days Ratings 4.4 Add to cart Buy now price" },
   { id: "prod_hp", type: "product", amount: 2490, sub: "Wireless Headphones", text: "Wireless Headphones ৳2,490 In stock Free shipping Ratings 4.6 Add to cart Buy now price" },
@@ -38,34 +31,30 @@ const CARDS = [
   { id: "pay_nagad", type: "payment", app: "Nagad", amount: 5000, party: "01700000005", date: "2026-12-14", text: "নগদ ক্যাশ আউট সফল পরিমাণ ৳৫,০০০.০০ এজেন্ট ০১৭০০০০০০০৫ ট্রানজেকশন আইডি TSTN72Q4WX তারিখ ১৪/১২/২০২৬ ১৬:১০ ঠিক আছে" },
   { id: "pay_rent", type: "payment", app: "City Bank", amount: 18000, date: "2026-12-01", text: "City Bank Transfer Complete Amount ৳18,000.00 Transaction ID TSTC55R2VN Date 01 Dec 2026 10:02 AM Note December rent New transfer" },
   { id: "pay_bill", type: "payment", amount: 3480, date: "2026-12-08", text: "Electricity bill Bill Payment Successful Total paid ৳3,480.00 Transaction ID TSTE90B6KD Meter SAMPLE 0042 Date 08 Dec 2026 9:15 AM Download receipt" },
-  { id: "pay_dark", type: "payment", amount: 780, date: "2026-12-19", text: "Grocery Mart Payment Successful Amount ৳780.00 Transaction ID TSTG31M8PZ Date 19 Dec 2026 8:32 PM Done" },
+  { id: "pay_dark", type: "payment", amount: 780, date: "2026-12-19", text: "Grocery Mart Payment Successful Amount ৳780.00 Transaction ID TSTG0OM8PZ Date 19 Dec 2026 8:32 PM Done" },
   { id: "code_py", type: "code", head: "TypeError: unsupported operand type(s)", text: "$ python app.py Traceback (most recent call last): File app.py line 12 in main total = price + tax TypeError: unsupported operand type(s) for +: int and str" },
   { id: "chat_rahim", type: "chat", app: "Messenger", head: "Rahim", sub: "Are we still meeting tomorrow? Yes, 4 PM at the office Bring the signed papers please", text: "Rahim Active now Are we still meeting tomorrow? Yes, 4 PM at the office Bring the signed papers please Sure, see you there Type a message" },
   { id: "chat_karim", type: "chat", app: "Messenger", head: "করিম", sub: "কাল সকালে বাজারে যাবো ঠিক আছে, আমি নয়টায় আসব মাছ আর সবজি আনতে হবে", text: "করিম Active now কাল সকালে বাজারে যাবো ঠিক আছে, আমি নয়টায় আসব মাছ আর সবজি আনতে হবে আচ্ছা, মনে থাকবে Type a message" },
 ];
 
-const MONTHS = { 1: ["Jan", "জানু"], 12: ["Dec", "ডিসে"] };
+const MONTHS = { 1: "Jan", 12: "Dec" };
 const taka = (n) => `৳${n.toLocaleString("en-IN")}`;
 function day(iso) {
   const [y, m, d] = iso.split("-").map(Number);
-  return [`${MONTHS[m][0]} ${d}, ${y}`, bangla(`${d} ${MONTHS[m][1]}, ${y}`)];
+  return `${MONTHS[m]} ${d}, ${y}`;
 }
 
 function slip(card) {
   const kind = KINDS[card.type];
-  const [en, bn] = card.date ? day(card.date) : ["", ""];
-  const head = card.amount ? both(taka(card.amount), bangla(taka(card.amount))) : (card.route?.join(" → ") ?? card.head);
-  const more = [card.party, card.rest].filter(Boolean);
-  const sub = card.date ? both(...[en, bn].map((d) => (card.party ? `${card.party} · ${d}` : [d, ...more].join(" · ")))) : card.sub;
+  const head = card.amount ? taka(card.amount) : (card.route?.join(" → ") ?? card.head);
+  const sub = card.date ? [card.party, day(card.date), card.rest].filter(Boolean).join(" · ") : card.sub;
   return `<div class="lift"><div class="slip card ${card.type} ${kind.shape}">
-    <p class="kind">${icon(kind.icon)}<b>${card.app ?? both(kind.en, kind.bn)}</b></p>
+    <p class="kind">${icon(kind.icon)}<b>${card.app ?? kind.name}</b></p>
     <p class="head${card.amount ? " big" : ""}">${head}</p>
     ${sub ? `<p class="sub">${sub}</p>` : ""}
     <img class="thumb" src="media/thumbs/${card.id}.webp" width="168" height="240" alt="">
   </div></div>`;
 }
-
-/* Film: silent and by itself while it is in view, or with sound when someone asks for it */
 
 {
   const video = $("#promo");
@@ -73,7 +62,7 @@ function slip(card) {
   const parts = $$("#steps button").map((el, i, all) => ({
     el,
     from: i && Number(el.dataset.at),
-    to: Number(all[i + 1]?.dataset.at ?? 36),
+    to: Number(all[i + 1]?.dataset.at ?? 45),
   }));
   let wanted = !calm;
   const set = (b, on, name) => {
@@ -88,7 +77,6 @@ function slip(card) {
     if (!video.src) video.src = `media/promo-${matchMedia("(max-width: 700px)").matches ? "tall" : "wide"}.mp4`;
     video.play().catch(show);
   };
-  // With sound it plays once, from the start. Silent, it repeats.
   const hear = (on) => {
     video.muted = !on;
     video.loop = !on;
@@ -117,7 +105,6 @@ function slip(card) {
   video.addEventListener("click", toggle);
   sound.addEventListener("click", () => hear(video.muted));
   $('.hero [href="#video"]').addEventListener("click", () => hear(true));
-  // A step shows its part of the film.
   parts.forEach(({ el }) =>
     el.addEventListener("click", () => {
       wanted = true;
@@ -131,8 +118,7 @@ function slip(card) {
   );
 }
 
-/* Find: the word search of the app, made small. It follows query_parser.dart and card_store.dart. */
-
+// The word search of the app, made small. Keep in step with query_parser.dart and card_search.dart.
 const TYPES = {
   payment: ["payment", "payments", "receipt", "পেমেন্ট", "লেনদেন"],
   ticket: ["ticket", "tickets", "টিকিট", "টিকেট"],
@@ -209,12 +195,11 @@ function look(query) {
   return { q, cards: all.length || q.groups.length < 2 ? all : pool.filter((card) => q.groups.some(holds(card))) };
 }
 
-// What someone types at that moment, and what the card has for them.
 const MOMENTS = [
-  { en: ["bKash 2350", "Open the card, and the ID is there to copy: TSTB55K1LM"], bn: ["বিকাশ ২৩৫০", "কার্ড খুললেই আইডি, কপি করে নিন: TSTB55K1LM"] },
-  { en: ["bus ticket", "The time and the seat are on the card"], bn: ["বাসের টিকিট", "সময় আর সিট কার্ডেই লেখা আছে"] },
-  { en: ["Rahim", "The card holds the chat: “Bring the signed papers please”"], bn: ["করিম", "চ্যাটের কথা কার্ডেই আছে: “মাছ আর সবজি আনতে হবে”"] },
-  { en: ["payments over 2000 taka", "It tells you what it understood, then shows the cards"], bn: ["২০০০ টাকার বেশি পেমেন্ট", "কী বুঝেছে তা জানায়, তারপর কার্ড দেখায়"] },
+  ["bKash 2350", "Open the card, and the ID is there to copy: TSTB55K1LM"],
+  ["bus ticket", "The time and the seat are on the card"],
+  ["Rahim", "The card holds the chat: “Bring the signed papers please”"],
+  ["payments over 2000 taka", "It tells you what it understood, then shows the cards"],
 ];
 
 {
@@ -223,30 +208,29 @@ const MOMENTS = [
   const buttons = $$("#moments button");
   let at = 0;
   let typing;
-  // As the app says it back: what the words were taken to mean.
   const said = ({ types, min, max, exact }) => {
     const parts = types.map((t) => KINDS[t].many);
-    if (exact !== undefined) parts.push([taka(exact), bangla(taka(exact))]);
-    if (min !== undefined) parts.push([`over ${taka(min)}`, `${bangla(taka(min))} বা বেশি`]);
-    if (max !== undefined) parts.push([`up to ${taka(max)}`, `${bangla(taka(max))} বা কম`]);
+    if (exact !== undefined) parts.push(taka(exact));
+    if (min !== undefined) parts.push(`over ${taka(min)}`);
+    if (max !== undefined) parts.push(`up to ${taka(max)}`);
     return parts;
   };
   const show = (moment) => {
     const { q, cards } = look(input.value);
     const parts = said(q);
-    const count = [`${cards.length} ${cards.length === 1 ? "card" : "cards"}`, `${bangla(cards.length)}টি কার্ড`];
-    const answer = moment ? `<b>${both(moment.en[1], moment.bn[1])}</b>` : "";
-    $("#said").innerHTML = answer + both(...[0, 1].map((n) => [count[n], ...parts.map((p) => p[n])].join(" · ")));
+    const count = `${cards.length} ${cards.length === 1 ? "card" : "cards"}`;
+    const answer = moment ? `<b>${moment[1]}</b>` : "";
+    $("#said").innerHTML = answer + [count, ...parts].join(" · ");
     list.innerHTML = cards.length
       ? cards.map((card, n) => `<li style="--n:${n}">${slip(card)}</li>`).join("")
-      : `<li class="none"><b>${both("No cards match", "কিছু পাওয়া যায়নি")}</b>${both("Try fewer words.", "কম শব্দ দিয়ে খুঁজুন।")}</li>`;
+      : '<li class="none"><b>No cards match</b>Try fewer words.</li>';
   };
-  const words = () => MOMENTS[at][document.documentElement.lang][0];
+  const words = () => MOMENTS[at][0];
   const settle = () => {
     clearInterval(typing);
     input.value = words();
     press(buttons, buttons[at]);
-    list.classList.remove("new");
+    list.classList.remove("dealt");
     show(MOMENTS[at]);
   };
   const ask = (i) => {
@@ -254,22 +238,21 @@ const MOMENTS = [
     if (calm) return settle();
     clearInterval(typing);
     press(buttons, buttons[i]);
-    // By whole letters, because Bangla ones are made of several characters.
-    const letters = [...new Intl.Segmenter("bn").segment(words())].map((part) => part.segment);
+    const text = words();
     let n = 0;
     input.value = $("#said").textContent = list.textContent = "";
     typing = setInterval(() => {
-      input.value = letters.slice(0, ++n).join("");
-      if (n < letters.length) return;
+      input.value = text.slice(0, ++n);
+      if (n < text.length) return;
       clearInterval(typing);
-      list.classList.remove("new");
+      list.classList.remove("dealt");
       show(MOMENTS[i]);
       void list.offsetWidth; // starts the animation again
-      list.classList.add("new");
+      list.classList.add("dealt");
     }, 55);
   };
   buttons.forEach((button, i) => button.addEventListener("click", () => ask(i)));
-  // The first tap stops the demo and marks its words, so that your own take their place.
+  // The first tap marks the words of the demo, so that your own take their place.
   input.addEventListener("focus", () => {
     if (at === null) return;
     settle();
@@ -280,14 +263,11 @@ const MOMENTS = [
     clearInterval(typing);
     at = null;
     press(buttons);
-    list.classList.remove("new");
+    list.classList.remove("dealt");
     show();
   });
   $("#search").addEventListener("submit", (e) => e.preventDefault());
-  document.addEventListener("speak", () => {
-    input.placeholder = document.documentElement.lang === "bn" ? "বাসের টিকিট, ২০০০ টাকার বেশি" : "bus ticket, over 2000 taka";
-    if (at !== null) settle();
-  });
+  settle();
   const first = new IntersectionObserver(
     (seen) => {
       if (!seen.at(-1).isIntersecting) return;
@@ -299,22 +279,17 @@ const MOMENTS = [
   first.observe($(".finder"));
 }
 
-/* Airplane mode */
-
 $("#plane").addEventListener("click", ({ currentTarget: s }) => s.setAttribute("aria-checked", s.getAttribute("aria-checked") !== "true"));
 
-/* Store links, from links.js */
-
 for (const [id, name] of [["googlePlay", "Google Play"], ["appStore", "App Store"]]) {
-  if (LINKS[id]) $(`#${id} .soon`).outerHTML = `<a class="btn green" href="${LINKS[id]}">${both("Get it", "নিন")}<span class="unseen"> ${name}</span></a>`;
+  if (LINKS[id]) $(`#${id} .soon`).outerHTML = `<a class="btn green" href="${LINKS[id]}">Get it<span class="unseen"> ${name}</span></a>`;
 }
 {
   const row = $("#android");
   if (LINKS.android) {
     const version = LINKS.android.match(/\d+(\.\d+)+/)?.[0] ?? "";
     const tell = (size) => {
-      const parts = [version, size].filter(Boolean).join(" · ");
-      $("small", row).innerHTML = both(parts, bangla(parts));
+      $("small", row).textContent = [version, size].filter(Boolean).join(" · ");
     };
     $("a", row).href = LINKS.android;
     tell("");
@@ -327,8 +302,6 @@ for (const [id, name] of [["googlePlay", "Google Play"], ["appStore", "App Store
     $(".how").remove();
   }
 }
-
-/* What is still below the window glides the last bit when it comes into view */
 
 if (!calm) {
   const arrive = new IntersectionObserver(

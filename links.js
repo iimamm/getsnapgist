@@ -4,5 +4,5 @@ const LINKS = {
   googlePlay: "",
   appStore: "",
   // The app file, in the folder release. Empty takes the download off the page.
-  android: "release/snapgist-1.0.1.apk",
+  android: "release/snapgist-1.1.0.apk",
 };

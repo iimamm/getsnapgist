@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-bn="স্ন্যাপজিস্ট: তথ্য থাকবে, ছবি মুছে যাবে">Snapgist: keep the information, delete the image</title>
+  <title>Snapgist: keep the information, delete the image</title>
   <meta name="description" content="Snapgist is a mobile app that reads your screenshots, in Bangla and English, and saves what matters on small cards you can search. Then the images can go. It works offline.">
   <meta name="theme-color" content="#14806c">
   <meta property="og:type" content="website">
@@ -19,7 +19,7 @@
   <link rel="apple-touch-icon" href="media/icon-180.png">
   <link rel="preload" href="media/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
-  <script src="lang.js"></script>
+  <script src="start.js"></script>
   <script src="links.js" defer></script>
   <script src="script.js" defer></script>
 </head>
@@ -60,41 +60,32 @@
 <header class="top"><div class="wrap">
   <a class="logo" href="#top"><svg viewBox="28 22 56 56" aria-hidden="true"><use href="#mark"/></svg>Snapgist</a>
   <nav aria-label="Sections">
-    <a href="#video"><span class="en">How it works</span><span class="bn" lang="bn">যেভাবে কাজ করে</span></a>
-    <a href="#features"><span class="en">Features</span><span class="bn" lang="bn">ফিচার</span></a>
-    <a href="#privacy"><span class="en">Privacy</span><span class="bn" lang="bn">গোপনীয়তা</span></a>
-    <a href="#get"><span class="en">Get the app</span><span class="bn" lang="bn">অ্যাপ নিন</span></a>
+    <a href="#video">How it works</a>
+    <a href="#features">Features</a>
+    <a href="#privacy">Privacy</a>
+    <a href="#get">Get the app</a>
   </nav>
-  <div class="langs" role="group" aria-label="Language">
-    <button type="button" data-lang="en">English</button>
-    <button type="button" data-lang="bn" lang="bn">বাংলা</button>
-  </div>
-  <a class="btn cta" href="#get"><span class="en">Get the app</span><span class="bn" lang="bn">অ্যাপ নিন</span></a>
+  <a class="btn cta" href="#get">Get the app</a>
 </div></header>
 
 <main id="top">
 <section class="hero">
   <div class="wrap">
     <div class="pitch">
-      <h1><span class="en">Keep the information,<br>delete the image.</span><span class="bn" lang="bn">তথ্য থাকবে,<br>ছবি মুছে যাবে।</span></h1>
+      <h1>Keep the information,<br>delete the image.</h1>
       <p class="lead">
-        <span class="en">Snapgist is a mobile app that reads your screenshots. It saves what matters on small cards you can search. Then you can delete the images.</span>
-        <span class="bn" lang="bn">স্ন্যাপজিস্ট একটি মোবাইল অ্যাপ, যা আপনার স্ক্রিনশট পড়ে। দরকারি তথ্য ছোট ছোট কার্ডে সেভ করে রাখে, পরে খুঁজলেই পাবেন। তারপর ছবিগুলো মুছে ফেলতে পারেন।</span>
+        Snapgist is a mobile app that reads your screenshots. It saves what matters on small cards you can search. Then you can delete the images.
       </p>
       <p class="actions">
-        <a class="btn" href="#get"><span class="en">Get it for Android</span><span class="bn" lang="bn">অ্যান্ড্রয়েডে নিন</span></a>
-        <a class="btn line" href="#video"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg><span class="en">Watch the video</span><span class="bn" lang="bn">ভিডিও দেখুন</span></a>
+        <a class="btn" href="#get">Get it for Android</a>
+        <a class="btn line" href="#video"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg>Watch the video</a>
       </p>
-      <p class="facts"><span class="en">Works offline. No account. Bangla and English.</span><span class="bn" lang="bn">অফলাইনে&nbsp;চলে। অ্যাকাউন্ট&nbsp;লাগে&nbsp;না। বাংলা&nbsp;ও&nbsp;ইংরেজি।</span></p>
+      <p class="facts">Works offline. No account. Bangla and English.</p>
     </div>
     <div class="stage" id="stage" aria-hidden="true">
-      <div class="phone en"><div class="screen">
+      <div class="phone"><div class="screen">
         <div class="view"><img src="media/home-en.webp" width="720" height="759" loading="lazy" alt=""><img class="list" src="media/list-en.webp" width="720" height="617" loading="lazy" alt=""><img class="tabs" src="media/bar-en.webp" width="720" height="167" loading="lazy" alt=""></div>
         <img class="new" src="media/new-en.webp" width="667" height="195" loading="lazy" alt="">
-      </div></div>
-      <div class="phone bn"><div class="screen">
-        <div class="view"><img src="media/home-bn.webp" width="720" height="759" loading="lazy" alt=""><img class="list" src="media/list-bn.webp" width="720" height="617" loading="lazy" alt=""><img class="tabs" src="media/bar-bn.webp" width="720" height="167" loading="lazy" alt=""></div>
-        <img class="new" src="media/new-bn.webp" width="667" height="195" loading="lazy" alt="">
       </div></div>
       <div class="shot"><img src="media/shot.webp" width="540" height="960" alt=""><div class="lit"><img src="media/shot-read.webp" width="540" height="960" alt=""></div><i class="beam"></i></div>
     </div>
@@ -102,73 +93,80 @@
 </section>
 
 <section class="film wrap" id="video">
-  <h2><span class="en">How it works</span><span class="bn" lang="bn">যেভাবে কাজ করে</span></h2>
+  <h2>How it works</h2>
   <div class="player">
     <video muted loop playsinline preload="none" id="promo"><source src="media/promo-wide.mp4" type="video/mp4"></video>
     <button type="button" id="promo-sound" data-on="false">
       <svg class="i" aria-hidden="true"><use href="#i-mute"/></svg>
-      <span class="when-paused"><span class="en">Sound on</span><span class="bn" lang="bn">শব্দ চালু</span></span><span class="when-playing"><span class="en">Sound off</span><span class="bn" lang="bn">শব্দ বন্ধ</span></span>
+      <span class="when-paused">Sound on</span><span class="when-playing">Sound off</span>
     </button>
     <button type="button" id="promo-button" data-on="false">
       <svg class="i" aria-hidden="true"><use href="#i-play"/></svg>
-      <span class="when-paused"><span class="en">Play</span><span class="bn" lang="bn">চালান</span></span><span class="when-playing"><span class="en">Pause</span><span class="bn" lang="bn">থামান</span></span>
+      <span class="when-paused">Play</span><span class="when-playing">Pause</span>
     </button>
   </div>
   <ol class="steps" id="steps">
-    <li><button type="button" data-at="4"><i class="bar"></i><b><span class="en">It reads</span><span class="bn" lang="bn">পড়ে</span></b><span class="en">Open the app, and it reads your screenshots by itself.</span><span class="bn" lang="bn">অ্যাপ খুললেই নিজে থেকে স্ক্রিনশট পড়ে নেয়।</span></button></li>
-    <li><button type="button" data-at="11"><i class="bar"></i><b><span class="en">You find</span><span class="bn" lang="bn">খুঁজে পান</span></b><span class="en">Every screenshot is now a card. Look for a word, a name or an amount.</span><span class="bn" lang="bn">প্রতিটি স্ক্রিনশট এখন একটি কার্ড। শব্দ, নাম বা টাকার পরিমাণ লিখে খুঁজুন।</span></button></li>
-    <li><button type="button" data-at="22"><i class="bar"></i><b><span class="en">The images go</span><span class="bn" lang="bn">ছবি মুছে দিন</span></b><span class="en">Delete the ones you no longer need. The cards stay.</span><span class="bn" lang="bn">যেগুলো আর লাগবে না, মুছে ফেলুন। কার্ড থেকে যায়।</span></button></li>
+    <li><button type="button" data-at="8"><i class="bar"></i><b>It reads</b>Open the app, and every screenshot becomes a card by itself.</button></li>
+    <li><button type="button" data-at="13"><i class="bar"></i><b>You ask</b>The optional AI answers from your cards and shows the line it found.</button></li>
+    <li><button type="button" data-at="20"><i class="bar"></i><b>You find</b>Or look through the cards for a word, a name or an amount.</button></li>
+    <li><button type="button" data-at="30"><i class="bar"></i><b>The images go</b>Delete the ones you no longer need. The cards stay.</button></li>
   </ol>
 </section>
 
 <section class="wrap" id="features">
-  <h2><span class="en">What it does for you</span><span class="bn" lang="bn">আপনার জন্য যা করে</span></h2>
+  <h2>What it does for you</h2>
   <ul class="features">
     <li class="green">
-      <div><h3><span class="en">Reads your screenshots</span><span class="bn" lang="bn">স্ক্রিনশট পড়ে</span></h3><p><span class="en">Payments, tickets, chats, prices, addresses and more. In Bangla and in English.</span><span class="bn" lang="bn">পেমেন্ট, টিকিট, চ্যাট, দাম, ঠিকানা, আরও অনেক কিছু। বাংলা আর ইংরেজি, দুই ভাষাতেই।</span></p></div>
-      <div class="peek"><img class="en" src="media/see-reads-en.webp" width="720" height="800" loading="lazy" alt="The first scan: 30 screenshots, sorted into chats, payments, tickets and more"><img class="bn" src="media/see-reads-bn.webp" width="720" height="800" loading="lazy" alt="প্রথমবার পড়া: ৩০টি স্ক্রিনশট, চ্যাট, পেমেন্ট, টিকিট আর অন্য ভাগে সাজানো" lang="bn"></div>
+      <div><h3>Reads your screenshots</h3><p>Payments, tickets, chats, prices, addresses and more. In Bangla and in English.</p></div>
+      <div class="peek"><img src="media/see-reads-en.webp" width="720" height="800" loading="lazy" alt="The first scan: 30 screenshots, sorted into chats, payments, tickets and more"></div>
     </li>
     <li class="low">
-      <div><h3><span class="en">Asks when it is not sure</span><span class="bn" lang="bn">নিশ্চিত না হলে জিজ্ঞেস করে</span></h3><p><span class="en">It shows the exact spot on the screenshot, and you say if it is right.</span><span class="bn" lang="bn">স্ক্রিনশটের ঠিক জায়গাটা দেখায়। ঠিক আছে কি না, আপনি বলেন।</span></p></div>
-      <div class="peek"><img class="en" src="media/see-asks-en.webp" width="720" height="800" loading="lazy" alt="A transaction ID, lit up on the screenshot, with the question “Is this right?”"><img class="bn" src="media/see-asks-bn.webp" width="720" height="800" loading="lazy" alt="স্ক্রিনশটে আলো করা একটি ট্রানজেকশন আইডি, নিচে প্রশ্ন “এটা কি ঠিক?”" lang="bn"></div>
+      <div><h3>Asks when it is not sure</h3><p>It shows the exact spot on the screenshot, and you say if it is right.</p></div>
+      <div class="peek"><img src="media/see-asks-en.webp" width="720" height="800" loading="lazy" alt="A transaction ID, lit up on the screenshot, with the question “Is this right?”"></div>
     </li>
     <li class="mint">
-      <div><h3><span class="en">Finds what you need</span><span class="bn" lang="bn">দরকারি জিনিস খুঁজে দেয়</span></h3><p><span class="en">Type a word, a name, a month or an amount.</span><span class="bn" lang="bn">শব্দ, নাম, মাস বা টাকার পরিমাণ লিখলেই হয়।</span></p></div>
-      <div class="peek"><img class="en" src="media/see-finds-en.webp" width="720" height="800" loading="lazy" alt="A search for “Over ৳1,000”, with the cards it found"><img class="bn" src="media/see-finds-bn.webp" width="720" height="800" loading="lazy" alt="“১,০০০ টাকার বেশি” লিখে খোঁজা, নিচে পাওয়া কার্ডগুলো" lang="bn"></div>
+      <div><h3>Finds what you need</h3><p>Type a word, a name, a month or an amount.</p></div>
+      <div class="peek"><img src="media/see-finds-en.webp" width="720" height="800" loading="lazy" alt="A search for “over 2000 taka”, with the cards it found"></div>
     </li>
     <li class="mint low">
-      <div><h3><span class="en">Clears out old images</span><span class="bn" lang="bn">পুরোনো ছবি সরায়</span></h3><p><span class="en">Pick the ones that can go. Your phone asks once more before anything is deleted.</span><span class="bn" lang="bn">যেগুলো মুছবেন বেছে নিন। মোছার আগে ফোন আরেকবার জিজ্ঞেস করে।</span></p></div>
-      <div class="peek"><img class="en" src="media/see-clears-en.webp" width="720" height="800" loading="lazy" alt="Chosen screenshots and the button that deletes them"><img class="bn" src="media/see-clears-bn.webp" width="720" height="800" loading="lazy" alt="বেছে নেওয়া স্ক্রিনশট আর মোছার বোতাম" lang="bn"></div>
+      <div><h3>Clears out old images</h3><p>Pick the ones that can go. Your phone asks once more before anything is deleted.</p></div>
+      <div class="peek"><img src="media/see-clears-en.webp" width="720" height="800" loading="lazy" alt="Chosen screenshots and the button that deletes them"></div>
     </li>
     <li>
-      <div><h3><span class="en">Keeps the information</span><span class="bn" lang="bn">তথ্য রেখে দেয়</span></h3><p><span class="en">The image is gone, the card stays: amount, number, date and text.</span><span class="bn" lang="bn">ছবি মুছে গেলেও কার্ড থাকে: টাকার পরিমাণ, নম্বর, তারিখ আর লেখা।</span></p></div>
-      <div class="peek"><img class="en" src="media/see-keeps-en.webp" width="720" height="800" loading="lazy" alt="The card of a deleted screenshot, stamped “Info saved”"><img class="bn" src="media/see-keeps-bn.webp" width="720" height="800" loading="lazy" alt="মুছে ফেলা স্ক্রিনশটের কার্ড, “তথ্য আছে” সিল দেওয়া" lang="bn"></div>
+      <div><h3>Keeps the information</h3><p>The image is gone, the card stays: amount, number, date and text.</p></div>
+      <div class="peek"><img src="media/see-keeps-en.webp" width="720" height="800" loading="lazy" alt="The card of a deleted screenshot, with its amount, transaction ID and number"></div>
     </li>
     <li class="night low">
-      <div><h3><span class="en">Locks private things away</span><span class="bn" lang="bn">ব্যক্তিগত জিনিস তালাবদ্ধ রাখে</span></h3><p><span class="en">IDs and one-time codes go into a vault, behind the lock of your phone.</span><span class="bn" lang="bn">আইডি আর ওটিপি কোড থাকে ভল্টে, ফোনের লকের পেছনে।</span></p></div>
-      <div class="peek"><img class="en" src="media/see-locks-en.webp" width="720" height="800" loading="lazy" alt="The locked vault"><img class="bn" src="media/see-locks-bn.webp" width="720" height="800" loading="lazy" alt="তালাবদ্ধ ভল্ট" lang="bn"></div>
+      <div><h3>Locks private things away</h3><p>IDs, codes and passwords are blurred. You say whether they go into the vault, behind the lock of your phone.</p></div>
+      <div class="peek"><img src="media/see-locks-en.webp" width="720" height="800" loading="lazy" alt="Two private cards, blurred, and the button that moves them to the vault"></div>
+    </li>
+    <li class="green wide">
+      <div><h3>Answers your questions</h3><p>“When does my bus leave?” The AI looks through your cards and shows the line and the card its answer comes from. It works without the internet, after one 2.6&nbsp;GB download.</p></div>
+      <div class="peek"><img src="media/see-answers-en.webp" width="720" height="800" loading="lazy" alt="The question “When does my bus leave?” with its answer, the line on the ticket and the card"></div>
     </li>
   </ul>
   <ul class="extras">
-    <li><svg class="i" aria-hidden="true"><use href="#i-star"/></svg><h3><span class="en">Keep your favourites</span><span class="bn" lang="bn">প্রিয় ছবি থাকে</span></h3><p><span class="en">Star an image, and it is never offered for deletion.</span><span class="bn" lang="bn">তারকা দিলে সেই ছবি আর মুছতে বলে না।</span></p></li>
-    <li><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><h3><span class="en">Take your cards with you</span><span class="bn" lang="bn">কার্ড সঙ্গে নিন</span></h3><p><span class="en">Save them as a CSV or JSON file.</span><span class="bn" lang="bn">CSV বা JSON ফাইল হিসেবে সেভ করুন।</span></p></li>
-    <li><svg class="i" aria-hidden="true"><use href="#i-spark"/></svg><h3><span class="en">AI, if you want it</span><span class="bn" lang="bn">চাইলে এআই</span></h3><p><span class="en">Short summaries and more details, made on the phone. One 2.6&nbsp;GB download.</span><span class="bn" lang="bn">ছোট সারাংশ আর আরও তথ্য, ফোনের ভেতরেই। একবার ২.৬&nbsp;GB ডাউনলোড।</span></p></li>
-    <li><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><h3><span class="en">Search by meaning</span><span class="bn" lang="bn">অর্থ বুঝে খোঁজা</span></h3><p><span class="en">Finds a card even with other words. One 165&nbsp;MB download.</span><span class="bn" lang="bn">অন্য শব্দে লিখলেও খুঁজে দেয়। একবার ১৬৫&nbsp;MB ডাউনলোড।</span></p></li>
+    <li><svg class="i" aria-hidden="true"><use href="#i-star"/></svg><h3>Keep your favourites</h3><p>Star an image, and it is never offered for deletion.</p></li>
+    <li><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><h3>Take your cards with you</h3><p>Save them as a CSV or JSON file.</p></li>
+    <li><svg class="i" aria-hidden="true"><use href="#i-shots"/></svg><h3>Any photo, too</h3><p>A receipt, a notice, a page of a book: “Add image” makes a card from it.</p></li>
+    <li><svg class="i" aria-hidden="true"><use href="#i-spark"/></svg><h3>AI, if you want it</h3><p>It says what an image is about, without its buttons and adverts. All on the phone.</p></li>
+    <li><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><h3>Search by meaning</h3><p>Finds a card even with other words. One 165&nbsp;MB download.</p></li>
+    <li><svg class="i" aria-hidden="true"><use href="#i-receipt"/></svg><h3>Your week at a glance</h3><p>Every Sunday: what you saved, what you paid and what comes up.</p></li>
   </ul>
 </section>
 
 <section class="find wrap" id="find">
-  <h2><span class="en">Try the search</span><span class="bn" lang="bn">নিজে খুঁজে দেখুন</span></h2>
-  <p class="lead"><span class="en">Pick a question, or type your own. There are 18 sample cards here.</span><span class="bn" lang="bn">একটি প্রশ্ন বেছে নিন, অথবা নিজে লিখুন। এখানে ১৮টি নমুনা কার্ড আছে।</span></p>
+  <h2>Try the search</h2>
+  <p class="lead">Pick a question, or type your own. There are 18 sample cards here.</p>
   <div class="moments" id="moments">
-    <button type="button"><span class="en">The shop asks for your transaction ID</span><span class="bn" lang="bn">দোকানে ট্রানজেকশন আইডি চাইল</span></button>
-    <button type="button"><span class="en">At the counter: which seat, what time?</span><span class="bn" lang="bn">কাউন্টারে: কোন সিট, কটায় বাস?</span></button>
-    <button type="button"><span class="en">What did they ask me to bring?</span><span class="bn" lang="bn">কী যেন আনতে বলেছিল?</span></button>
-    <button type="button"><span class="en">Where did the big payments go?</span><span class="bn" lang="bn">বড় খরচগুলো কোথায় হলো?</span></button>
+    <button type="button">The shop asks for your transaction ID</button>
+    <button type="button">At the counter: which seat, what time?</button>
+    <button type="button">What did they ask me to bring?</button>
+    <button type="button">Where did the big payments go?</button>
   </div>
   <div class="finder">
     <form role="search" id="search">
-      <label class="field"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><input type="search" id="query" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="Search the sample cards"></label>
+      <label class="field"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><input type="search" id="query" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="bus ticket, over 2000 taka" aria-label="Search the sample cards"></label>
     </form>
     <p class="said" id="said" role="status"></p>
     <ul class="cards" id="cards"></ul>
@@ -179,56 +177,56 @@
   <svg class="i flight" aria-hidden="true"><use href="#i-plane"/></svg>
   <div class="wrap">
     <div>
-      <h2><span class="en">Everything stays on your phone</span><span class="bn" lang="bn">সবকিছু থাকে আপনার ফোনেই</span></h2>
+      <h2>Everything stays on your phone</h2>
       <button type="button" role="switch" aria-checked="false" id="plane">
         <span class="track"><svg class="i" aria-hidden="true"><use href="#i-plane"/></svg></span>
-        <span class="en">Airplane mode</span><span class="bn" lang="bn">এয়ারপ্লেন মোড</span>
+        Airplane mode
       </button>
       <p class="lead" role="status">
-        <span class="off"><span class="en">Go on, switch the internet off.</span><span class="bn" lang="bn">চালু করে দেখুন, ইন্টারনেট বন্ধ হয়ে যাক।</span></span>
-        <span class="on"><span class="en">Nothing changed. Snapgist works without the internet.</span><span class="bn" lang="bn">কিছুই বদলায়নি। স্ন্যাপজিস্ট ইন্টারনেট ছাড়াই চলে।</span></span>
+        <span class="off">Go on, switch the internet off.</span>
+        <span class="on">Nothing changed. Snapgist works without the internet.</span>
       </p>
     </div>
     <ul>
-      <li><svg class="i" aria-hidden="true"><use href="#i-plane"/></svg><h3><span class="en">No internet needed</span><span class="bn" lang="bn">ইন্টারনেট লাগে না</span></h3><p><span class="en">It reads, finds and cleans up offline.</span><span class="bn" lang="bn">অফলাইনেই পড়ে, খোঁজে আর পরিষ্কার করে।</span></p></li>
-      <li><svg class="i" aria-hidden="true"><use href="#i-cloud"/></svg><h3><span class="en">Nothing is sent</span><span class="bn" lang="bn">কিছুই পাঠানো হয় না</span></h3><p><span class="en">No account, no ads, no tracking. The only downloads are the AI models, if you ask for them.</span><span class="bn" lang="bn">অ্যাকাউন্ট, বিজ্ঞাপন বা ট্র্যাকিং নেই। ডাউনলোড শুধু এআই মডেল, তা-ও আপনি চাইলে।</span></p></li>
-      <li><svg class="i" aria-hidden="true"><use href="#i-shots"/></svg><h3><span class="en">Screenshots only</span><span class="bn" lang="bn">শুধু স্ক্রিনশট</span></h3><p><span class="en">Your other photos are never opened.</span><span class="bn" lang="bn">অন্য কোনো ছবি খোলা হয় না।</span></p></li>
+      <li><svg class="i" aria-hidden="true"><use href="#i-plane"/></svg><h3>No internet needed</h3><p>It reads, finds and cleans up offline.</p></li>
+      <li><svg class="i" aria-hidden="true"><use href="#i-cloud"/></svg><h3>Nothing is sent</h3><p>No account, no ads, no tracking. The only downloads are the AI models, if you ask for them.</p></li>
+      <li><svg class="i" aria-hidden="true"><use href="#i-shots"/></svg><h3>Only what you give it</h3><p>Your screenshots, and photos you pick yourself. No other photo is ever opened.</p></li>
     </ul>
   </div>
 </section>
 
 <section class="faq wrap">
-  <h2><span class="en">Good to know</span><span class="bn" lang="bn">জেনে রাখুন</span></h2>
+  <h2>Good to know</h2>
   <div>
-    <details><summary><span class="en">Which phones does it run on?</span><span class="bn" lang="bn">কোন ফোনে চলে?</span></summary><p><span class="en">Android 11 or later, on a 64-bit ARM phone. The iPhone app will come through the App Store.</span><span class="bn" lang="bn">অ্যান্ড্রয়েড ১১ বা তার পরের ৬৪-বিট ARM ফোনে। আইফোনের অ্যাপ আসবে অ্যাপ স্টোরে।</span></p></details>
-    <details><summary><span class="en">Can I get a deleted image back?</span><span class="bn" lang="bn">মুছে ফেলা ছবি কি ফেরত পাব?</span></summary><p><span class="en">On Android, yes, for 30 days. Deleted images wait in the trash of your gallery, unless you turn that off in the settings. They use space until the trash is emptied. The card stays either way.</span><span class="bn" lang="bn">অ্যান্ড্রয়েডে ৩০ দিন পর্যন্ত পাবেন। সেটিংসে বন্ধ না করলে ছবিগুলো গ্যালারির ট্র্যাশে থাকে, আর ট্র্যাশ খালি না করা পর্যন্ত জায়গা নেয়। কার্ড সব সময়ই থেকে যায়।</span></p></details>
-    <details><summary><span class="en">Can it read something wrong?</span><span class="bn" lang="bn">ভুল পড়তে পারে কি?</span></summary><p><span class="en">Yes, it can. That is why it reads each image with facts twice, marks what it doubts and shows where every fact came from. You can correct any of them.</span><span class="bn" lang="bn">পারে। তাই তথ্য আছে এমন ছবি দুবার পড়ে, সন্দেহ হলে চিহ্ন দেয়, আর কোন তথ্য কোথা থেকে এসেছে তা দেখায়। যেকোনোটি আপনি ঠিক করে দিতে পারেন।</span></p></details>
-    <details><summary><span class="en">What does it do with my other photos?</span><span class="bn" lang="bn">আমার অন্য ছবিগুলোর কী হয়?</span></summary><p><span class="en">Nothing. Snapgist only looks at screenshots.</span><span class="bn" lang="bn">কিছুই না। স্ন্যাপজিস্ট শুধু স্ক্রিনশট দেখে।</span></p></details>
-    <details id="faq-apk"><summary><span class="en">Why does Android ask before installing it?</span><span class="bn" lang="bn">ইনস্টলের আগে অ্যান্ড্রয়েড অনুমতি চায় কেন?</span></summary><p><span class="en">Android asks once before it installs any app that does not come from a store. Allow it for your browser. You can turn it off again afterwards.</span><span class="bn" lang="bn">স্টোরের বাইরের যেকোনো অ্যাপের জন্যই অ্যান্ড্রয়েড একবার অনুমতি চায়। আপনার ব্রাউজারের জন্য অনুমতি দিন। পরে আবার বন্ধ করে দিতে পারেন।</span></p></details>
+    <details><summary>Which phones does it run on?</summary><p>Android 11 or later, on a 64-bit ARM phone. The optional AI needs a phone with 6&nbsp;GB of memory. The iPhone app will come through the App Store.</p></details>
+    <details><summary>Can I get a deleted image back?</summary><p>On Android, yes, for 30 days. Deleted images wait in the trash of your gallery, unless you turn that off in the settings. They use space until the trash is emptied. The card stays either way.</p></details>
+    <details><summary>Can it read something wrong?</summary><p>Yes, it can. That is why it reads each image with facts twice, marks what it doubts and shows where every fact came from. You can correct any of them.</p></details>
+    <details><summary>What does it do with my other photos?</summary><p>Nothing. Snapgist looks at screenshots, and at photos you pick yourself with “Add image”. It never offers those for deletion.</p></details>
+    <details id="faq-apk"><summary>Why does Android ask before installing it?</summary><p>Android asks once before it installs any app that does not come from a store. Allow it for your browser. You can turn it off again afterwards.</p></details>
   </div>
 </section>
 
 <section class="get" id="get">
   <div class="wrap">
     <div>
-      <h2><span class="en">Get Snapgist</span><span class="bn" lang="bn">স্ন্যাপজিস্ট নিন</span></h2>
+      <h2>Get Snapgist</h2>
       <ol class="how">
-        <li><span class="en">Open this page on your phone and download the Android app.</span><span class="bn" lang="bn">ফোনে এই পেজ খুলে অ্যান্ড্রয়েড অ্যাপটি ডাউনলোড করুন।</span></li>
-        <li><span class="en">Tap the file. Android asks once to allow installs from your browser.</span><span class="bn" lang="bn">ফাইলে চাপ দিন। অ্যান্ড্রয়েড একবার ব্রাউজার থেকে ইনস্টলের অনুমতি চাইবে।</span></li>
-        <li><span class="en">Open Snapgist and let it read.</span><span class="bn" lang="bn">স্ন্যাপজিস্ট খুলুন, পড়তে দিন।</span></li>
+        <li><span>Open this page on your phone and download the Android app.</span></li>
+        <li><span>Tap the file. Android asks once to allow installs from your browser.</span></li>
+        <li><span>Open Snapgist and let it read.</span></li>
       </ol>
-      <p class="terms"><span class="en">By installing Snapgist you accept the <a href="terms.html">terms and conditions</a>. The <a href="privacy.html">privacy policy</a> says what happens to your data.</span><span class="bn" lang="bn">ইনস্টল করলে আপনি <a href="terms.html">শর্তাবলি</a> মেনে নিচ্ছেন। আপনার তথ্যের কী হয়, লেখা আছে <a href="privacy.html">প্রাইভেসি পলিসিতে</a>।</span></p>
+      <p class="terms">By installing Snapgist you accept the <a href="terms.html">terms and conditions</a>. The <a href="privacy.html">privacy policy</a> says what happens to your data.</p>
     </div>
     <div class="till">
       <i class="slot"></i>
       <div class="paper"><div class="slip">
         <svg class="mark" viewBox="28 22 56 56" aria-hidden="true"><use href="#mark"/></svg>
         <p class="name">Snapgist</p>
-        <p class="promise"><span class="en">Keep the information, delete the image.</span><span class="bn" lang="bn">তথ্য থাকবে, ছবি মুছে যাবে।</span></p>
+        <p class="promise">Keep the information, delete the image.</p>
         <ul>
-          <li id="android"><div><b><span class="en">Android</span><span class="bn" lang="bn">অ্যান্ড্রয়েড</span></b><small></small></div><a class="btn green" href="release/snapgist-1.0.1.apk" download><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><span class="en">Download</span><span class="bn" lang="bn">ডাউনলোড</span></a></li>
-          <li id="googlePlay"><div><b>Google Play</b></div><span class="soon"><span class="en">Coming soon</span><span class="bn" lang="bn">শিগগিরই আসছে</span></span></li>
-          <li id="appStore"><div><b>App Store</b></div><span class="soon"><span class="en">Coming soon</span><span class="bn" lang="bn">শিগগিরই আসছে</span></span></li>
+          <li id="android"><div><b>Android</b><small></small></div><a class="btn green" href="release/snapgist-1.1.0.apk" download><svg class="i" aria-hidden="true"><use href="#i-download"/></svg>Download</a></li>
+          <li id="googlePlay"><div><b>Google Play</b></div><span class="soon">Coming soon</span></li>
+          <li id="appStore"><div><b>App Store</b></div><span class="soon">Coming soon</span></li>
         </ul>
       </div></div>
     </div>
@@ -238,8 +236,8 @@
 
 <footer>
   <div class="wrap">
-    <p><span class="en">The screens show invented sample data. Other app names belong to their owners.</span><span class="bn" lang="bn">স্ক্রিনগুলোতে বানানো নমুনা তথ্য দেখানো হয়েছে। অন্য অ্যাপের নামগুলো তাদের মালিকদের।</span></p>
-    <p><a href="privacy.html"><span class="en">Privacy policy</span><span class="bn" lang="bn">প্রাইভেসি পলিসি</span></a><a href="terms.html"><span class="en">Terms and conditions</span><span class="bn" lang="bn">শর্তাবলি</span></a></p>
+    <p>The screens show invented sample data. Other app names belong to their owners.</p>
+    <p><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms and conditions</a></p>
   </div>
 </footer>
 </body>
