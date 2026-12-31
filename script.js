@@ -118,7 +118,7 @@ function slip(card) {
   );
 }
 
-// The word search of the app, made small. Keep in step with query_parser.dart and card_search.dart.
+// The word search of the app, made small.
 const TYPES = {
   payment: ["payment", "payments", "receipt", "পেমেন্ট", "লেনদেন"],
   ticket: ["ticket", "tickets", "টিকিট", "টিকেট"],

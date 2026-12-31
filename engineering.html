@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inside Snapgist: from a screenshot to an answer</title>
+  <meta name="description" content="How an app reads Bangla and English, understands what it read, finds it again and answers questions, all on the phone. With real output to play with, and what we measured.">
+  <meta name="theme-color" content="#14806c">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Snapgist">
+  <meta property="og:title" content="Inside Snapgist: from a screenshot to an answer">
+  <meta property="og:description" content="How an app reads Bangla and English, understands what it read, finds it again and answers questions, all on the phone.">
+  <meta property="og:image" content="https://iimamm.github.io/getsnapgist/media/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A screenshot of a receipt and the small Snapgist card made from it">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="media/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="media/icon-180.png">
+  <link rel="preload" href="media/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="engineering.css">
+  <script src="start.js"></script>
+  <script src="engineering-data.js" defer></script>
+  <script src="engineering-answers.js" defer></script>
+  <script src="engineering.js" defer></script>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+<defs>
+<g id="mark">
+<path fill="#7FD6C0" transform="rotate(-12 46 53)" d="M39,35H54A5,5 0 0 1 59,40V66A5,5 0 0 1 54,71H39A5,5 0 0 1 34,66V40A5,5 0 0 1 39,35Z"/>
+<rect x="42" y="38" width="28" height="37" rx="5.5" fill="#fff"/>
+<rect x="47" y="51" width="18" height="4.4" rx="2.2" fill="#0B5D4E"/>
+<rect x="47" y="59" width="18" height="3.4" rx="1.7" fill="#A9CFC5"/>
+<rect x="47" y="65.6" width="11" height="3.4" rx="1.7" fill="#A9CFC5"/>
+<path fill="#FFC857" d="M68,28.5C69.9,37.1 69.9,37.1 78.5,39C69.9,40.9 69.9,40.9 68,49.5C66.1,40.9 66.1,40.9 57.5,39C66.1,37.1 66.1,37.1 68,28.5Z"/>
+</g>
+</defs>
+</svg>
+
+<i class="edge"></i>
+<header class="top"><div class="wrap">
+  <a class="logo" href="index.html"><svg viewBox="28 22 56 56" aria-hidden="true"><use href="#mark"/></svg>Snapgist</a>
+  <nav aria-label="Sections">
+    <a href="#layers">Layers</a>
+    <a href="#journey">Reading</a>
+    <a href="#training">Training</a>
+    <a href="#knowledge">Knowledge</a>
+    <a href="#search">Search</a>
+    <a href="#ask">Ask</a>
+    <a href="#results">Results</a>
+  </nav>
+  <a class="btn cta" href="index.html#get">Get the app</a>
+</div></header>
+
+<main id="top">
+<section class="hero intro">
+  <div class="wrap">
+    <div class="pitch">
+      <h1>From a screenshot to an answer</h1>
+      <p class="lead">Snapgist reads your screenshots, keeps what matters, finds it again and answers your questions. All of it happens on the phone, and no server ever sees an image. This page shows how, with real output you can play with.</p>
+      <dl class="figures">
+        <div><dt>for our own reader, both models together</dt><dd>1.4 MB</dd></div>
+        <div><dt>to read an image twice, on a Mac</dt><dd>0.09 s</dd></div>
+        <div><dt>of the words right, on test screens we drew</dt><dd>99.9%</dd></div>
+      </dl>
+      <nav class="jump" aria-label="Parts of this page">
+        <a href="#layers">Layers</a><a href="#journey">Reading</a><a href="#training">Training</a><a href="#knowledge">Knowledge</a><a href="#search">Search</a><a href="#ask">Ask</a><a href="#results">Results</a>
+      </nav>
+    </div>
+    <figure class="xray" id="xray">
+      <div class="glass">
+        <img src="media/eng-shot.webp" width="900" height="1034" alt="An invented receipt in Bangla: a payment of 2,350 taka, with a number, a transaction ID and a date">
+        <img class="seen" src="media/eng-seen.webp" width="900" height="1034" alt="The same receipt in the dark. Only the lines of text glow">
+        <i class="knife"></i>
+        <input type="range" min="0" max="100" value="46" aria-label="Move between the screenshot and what the model sees">
+      </div>
+      <figcaption>Drag the line. On its right is what the first model sees: it glows where there is text.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="wrap part" id="layers">
+  <h2>Three layers, and you choose how far it goes</h2>
+  <p class="lead">Every image passes through Extract, Knowledge and Search. The ground floor of each is our own work and always there. Two AI models by Google can join in. Switch them off and see what is left.</p>
+  <div class="mixer" id="mixer">
+    <div class="knobs">
+      <button type="button" role="switch" aria-checked="true" class="switch" data-part="gemma"><i></i><span>Gemma<small>one download of 2.6&nbsp;GB</small></span></button>
+      <button type="button" role="switch" aria-checked="true" class="switch" data-part="meaning"><i></i><span>Search model<small>one download of 165&nbsp;MB</small></span></button>
+    </div>
+    <ol class="floors">
+      <li><h3>Extract</h3><p>What does the image say?</p>
+        <ul>
+          <li>Print in Bangla and English</li>
+          <li>Where every word stands, and how sure it is</li>
+          <li data-needs="gemma">English handwriting</li>
+        </ul>
+      </li>
+      <li><h3>Knowledge</h3><p>What does it mean?</p>
+        <ul>
+          <li>Whether it is a payment, a ticket or a chat</li>
+          <li>Amounts, dates, numbers and IDs</li>
+          <li data-needs="gemma">Title, summary and notes, without buttons and adverts</li>
+          <li data-needs="gemma">Steps, dates or a shopping list, on a tap</li>
+        </ul>
+      </li>
+      <li><h3>Search</h3><p>Where was that again?</p>
+        <ul>
+          <li>Words, amounts and months, in both languages</li>
+          <li data-needs="meaning">Meaning: “dal” finds the lentil soup</li>
+          <li data-needs="gemma">Questions, with the line that proves the answer</li>
+        </ul>
+      </li>
+    </ol>
+    <p class="sum" role="status"></p>
+  </div>
+</section>
+
+<section class="wrap part" id="journey">
+  <p class="floor">Layer 1, Extract</p>
+  <h2>One screenshot, seven steps</h2>
+  <p class="lead">Everything you see here is the real output of our reader, for one invented receipt.</p>
+  <div class="trip">
+    <div class="scope" id="scope" data-step="1">
+      <div class="glass">
+        <img src="media/eng-shot.webp" width="900" height="1034" alt="">
+        <img class="seen" src="media/eng-seen.webp" width="900" height="1034" alt="">
+        <i class="dusk"></i>
+        <svg viewBox="0 0 1080 1240" aria-hidden="true"></svg>
+        <img class="done" src="media/eng-card.webp" width="640" height="980" alt="">
+      </div>
+    </div>
+    <ol class="legs">
+      <li><h3>An image arrives</h3><p>The Flutter side passes on only the number of the image. The picture stays with the phone’s own code, because a full screen takes about 10&nbsp;MB in colour.</p></li>
+      <li><h3>Where is text?</h3><p>The first model looks at a small grey copy. For every little patch it answers one question: does a line of text run through here? Where it glows, the answer is yes.</p></li>
+      <li><h3>Which patches are one line?</h3><p>Plain code joins neighbours. They belong together when they stand on the same base line and their letters are equally large. So a small “.50” beside a large price is read on its own.</p></li>
+      <li><h3>What does it say?</h3><p>The second model reads each line from the sharp image. It gives back the text, the place of every word and how sure it is. From here on there are only words, no pixels.</p></li>
+      <li><h3>What belongs together?</h3><p>Labels stand on the left, values on the right. Rules pair them up. They know that প্রাপক means “recipient”, and they take a number for money only beside a sign or word such as ৳.</p></li>
+      <li><h3>Is it really true?</h3><p>An image with facts on it is read once more, at another size. A lucky guess tends to come out differently the second time. What matches is trusted. The rest gets a mark: “Check this”.</p></li>
+      <li><h3>The card stays</h3><p>The facts go into a small database on the phone, where you can search them. The image can go.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="part pale" id="models">
+  <div class="wrap">
+    <h2>Two small models, two simple questions</h2>
+    <p class="lead">A small copy is enough to see where text is. To see what it says, you need every detail. One model for both would have to be large. So we split the work, and both halves became small.</p>
+    <div class="duo">
+      <div class="panel">
+        <svg class="shape" viewBox="0 0 420 190" aria-hidden="true">
+          <g class="link"><path d="M66 40H354M126 74H294M186 108H234"/></g>
+          <g class="block"><rect x="18" y="12" width="48" height="56" rx="7"/><rect x="82" y="50" width="44" height="48" rx="7"/><rect x="142" y="88" width="44" height="40" rx="7"/><rect x="188" y="136" width="44" height="34" rx="7"/><rect x="234" y="88" width="44" height="40" rx="7"/><rect x="294" y="50" width="44" height="48" rx="7"/><rect x="354" y="12" width="48" height="56" rx="7"/></g>
+          <g class="glow"><path d="M362 26h22M362 38h32M362 50h16"/></g>
+          <g class="line"><path d="M26 26h22M26 38h32M26 50h16"/></g>
+        </svg>
+        <h3>Where is text?</h3>
+        <p>The first model shrinks the image step by step, until it sees only the big picture: “this is a line”. By then it has lost the exact place. So it grows the picture again, and at each size it mixes in what it saw on the way down. This shape is called a U-Net.</p>
+      </div>
+      <div class="panel">
+        <svg class="shape" viewBox="0 0 420 190" aria-hidden="true">
+          <g class="cut"><path d="M70 22v44M110 22v44M150 22v44M190 22v44M230 22v44M270 22v44M310 22v44M350 22v44"/></g>
+          <g class="block"><rect x="196" y="16" width="28" height="56" rx="7"/></g>
+          <text x="210" y="57" class="word">22:15 · C3</text>
+          <g class="reach"><path d="M210 128C130 128 110 104 90 82M210 128C170 124 160 104 150 82M210 128C250 124 260 104 270 82M210 128C290 128 310 104 330 82"/></g>
+          <g class="block"><rect x="186" y="128" width="48" height="44" rx="9"/></g><text x="210" y="160" class="sign">5</text>
+        </svg>
+        <h3>What does it say?</h3>
+        <p>The second model cuts a line into narrow slices and asks for each one: which sign is this? It also looks at the neighbours on both sides, because they tell letters apart that look alike. It knows about two hundred signs: letters of both languages, the parts of joined Bangla letters, digits and punctuation.</p>
+      </div>
+    </div>
+
+    <div class="reading" id="reading">
+      <div class="says">
+        <h3>Read a line yourself</h3>
+        <p>Move the window over a line and see what the model answers for each slice. Two rules turn the answers into text. The same sign twice in a row counts once. And “nothing new” is left out.</p>
+      </div>
+      <div class="picks" role="group" aria-label="Choose a line"></div>
+      <div class="tape"><img alt=""><i class="window"></i></div>
+      <div class="cells" aria-hidden="true"></div>
+      <div class="drive"><button type="button" class="again">Play</button><input type="range" min="0" value="0" aria-label="Slice of the line"></div>
+      <div class="told">
+        <div class="votes" aria-live="off"></div>
+        <div class="grown"><p>Read so far</p><p class="signs"></p></div>
+      </div>
+      <p class="note"></p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap part" id="training">
+  <h2>We drew its lessons ourselves</h2>
+  <p class="lead">A model learns from examples with the right answers. Real screenshots are private, and somebody would have to type every answer. So a program draws the pages: chats, shops and receipts, light and dark. It knows each answer, because it wrote it.</p>
+  <div class="drawn" id="drawn">
+    <button type="button" role="switch" aria-checked="false" class="switch"><i></i>Show the answers</button>
+    <figure><img src="media/eng-drawn-1.webp" width="600" height="1080" loading="lazy" alt="A dark chat with random English and Bangla words"></figure>
+    <figure><img src="media/eng-drawn-2.webp" width="600" height="1080" loading="lazy" alt="A shop with four products and random Bangla words"></figure>
+    <figure><img src="media/eng-drawn-3.webp" width="600" height="1080" loading="lazy" alt="A page with large numbers beside small units"></figure>
+    <p>Three pages by the program that drew the lessons. The words are random on purpose: the model should learn letters, not sentences. No screenshot of a person was used.</p>
+  </div>
+
+  <div class="split">
+    <div>
+      <h3>A little damage on purpose</h3>
+      <p>Phones blur, compress and dim. So some lines are spoiled a little before the model gets to see them. The same line looks different each time it comes back.</p>
+    </div>
+    <ul class="spoiled">
+      <li><img src="media/eng-spoiled-plain.webp" width="828" height="144" loading="lazy" alt="">As drawn</li>
+      <li><img src="media/eng-spoiled-blur.webp" width="828" height="144" loading="lazy" alt="">Blurred</li>
+      <li><img src="media/eng-spoiled-grain.webp" width="828" height="144" loading="lazy" alt="">Grainy</li>
+      <li><img src="media/eng-spoiled-pale.webp" width="828" height="144" loading="lazy" alt="">Pale</li>
+    </ul>
+  </div>
+
+  <p class="aside">Nobody told the model where a letter stands. It only heard what the whole line says, and every way of placing the signs that spells it counted as right. The training program is our own, in Swift and C++, and runs on the graphics chip of a Mac. There is no cloud in it, and no PyTorch or TensorFlow. The first model learned for 30 minutes, the second for 1 hour and 44 minutes.</p>
+
+  <div class="split rounds">
+    <div>
+      <h3>Five rounds, and one lesson</h3>
+      <p>Each round went on where the last one had stopped. The largest step came from more pages and more time. The last one came from a mistake on the screen of a real app: the model had read “11&nbsp;GB” as “1&nbsp;GB”.</p>
+      <p>So we drew pages with large numbers beside small letters, trained once more, and taught the code to split a line where the letters change their size.</p>
+      <p>The 140 test screens are kept apart. We look only at their totals and never repair a single mistake from them, or the test would test nothing.</p>
+    </div>
+    <figure class="chart" id="rounds">
+      <figcaption><b>Wrong letters after each round</b>On 140 test screens that we drew, in per cent</figcaption>
+      <table>
+        <thead><tr><th>Round</th><th>Bangla</th><th>English</th><th>What was new</th></tr></thead>
+        <tbody>
+          <tr><th>1</th><td>0.63</td><td>0.41</td><td>The first try</td></tr>
+          <tr><th>2</th><td>0.16</td><td>0.28</td><td>Three times as many pages, and more time</td></tr>
+          <tr><th>3</th><td>0.10</td><td>0.15</td><td>The same pages once more</td></tr>
+          <tr><th>4</th><td>0.10</td><td>0.14</td><td>Four more Bangla typefaces</td></tr>
+          <tr><th>5</th><td>0.02</td><td>0.04</td><td>Large numbers beside small letters, for both models</td></tr>
+        </tbody>
+      </table>
+    </figure>
+  </div>
+</section>
+
+<section class="part dusky" id="inside">
+  <div class="wrap">
+    <h2>From Dart to C++ and back</h2>
+    <p class="lead">The app is written in Flutter. But pictures are heavy, and models want speed. So the work changes hands, and only light things travel.</p>
+    <ol class="lanes">
+      <li><small>Flutter, in Dart</small><b>Takes the next screenshot</b><span>hands over its number</span></li>
+      <li><small>Kotlin on Android, Swift on the iPhone</small><b>Opens the image in the background and turns it grey</b><span>hands over grey points</span></li>
+      <li><small>C++, the same file for both</small><b>Finds the lines and reads them</b><span>hands back words, places and how sure it is</span></li>
+      <li><small>Flutter, in Dart</small><b>Rules turn the words into a card</b></li>
+    </ol>
+    <ul class="notes">
+      <li><h3>The picture never enters Dart</h3><p>In colour a screen takes about 10&nbsp;MB, in grey 2.6&nbsp;MB. Dart gets only words, with five numbers for each: how sure, and its four edges.</p></li>
+      <li><h3>One reader for both phones</h3><p>Android and iPhone run the same C++ file. A mistake is repaired once, and both read alike.</p></li>
+      <li><h3>8 bits are enough</h3><p>After training, each number of the model takes 32 bits. We round it to 8. The file shrinks to 1.4&nbsp;MB, and our test shows no loss.</p></li>
+      <li><h3>No graphics chip needed</h3><p>The models are so small that the normal processor is enough. One way of calculating serves every phone.</p></li>
+      <li><h3>Two images at a time</h3><p>Each image keeps one core busy. A third image at once would cost more power and bring hardly any speed.</p></li>
+      <li><h3>Polite in the background</h3><p>There it reads only while the phone is charging. If one image fails, the others go on.</p></li>
+    </ul>
+    <figure class="chart times">
+      <figcaption><b>One look at an image takes 29 ms</b>Average of 20 test images, on one core of a Mac. New phones can calculate with 16-bit numbers, and the app checks for that by itself.</figcaption>
+      <div class="rows">
+        <p>16-bit numbers</p><div style="--of: 49"><i style="--ms: 13"><span>find 13 ms</span></i><i style="--ms: 16"><span>read 16 ms</span></i></div>
+        <p>32-bit numbers</p><div style="--of: 49"><i style="--ms: 22"><span>find 22 ms</span></i><i style="--ms: 27"><span>read 27 ms</span></i></div>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section class="wrap part" id="doubt">
+  <h2>It says when it is not sure</h2>
+  <p class="lead">Every reader makes mistakes. What counts is knowing when. Three nets catch them.</p>
+  <div class="split doubt">
+    <ol class="nets">
+      <li><h3>The weakest letter counts</h3><p>A word is only as sure as its least sure letter. One doubtful digit is enough to mark an amount.</p></li>
+      <li><h3>A second look</h3><p>The same image, read at another size. If the two readings differ, the fact gets a mark.</p></li>
+      <li><h3>Too hard to read</h3><p>Is the reader unsure of the whole image, as with handwriting? Then the card says so, and the image is not offered for deletion.</p></li>
+    </ol>
+    <figure class="case">
+      <img class="strip" src="media/eng-line-3.webp" width="864" height="168" loading="lazy" alt="The ID TSTG0OM8PZ, with a zero beside an O">
+      <div class="scale"><p>Zero</p><i style="--share: 65%"></i><p>65%</p><p>Letter O</p><i style="--share: 35%"></i><p>35%</p></div>
+      <figcaption>A real case: a zero beside an O. The reader takes the zero, but it is only 65% sure. So the app lights up the place and asks.</figcaption>
+      <div class="peek"><img src="media/see-asks-en.webp" width="720" height="800" loading="lazy" alt="The app shows the ID on the screenshot and asks: Is this right?"></div>
+    </figure>
+  </div>
+  <div class="split">
+    <div>
+      <h3>Two readers, each for what it does best</h3>
+      <p>Gemma can look at an image too, if you let it. It is slower, but good at English handwriting. In Bangla it gets almost half of the words wrong.</p>
+      <p>So the app never gives it Bangla that our reader is sure of. Where both have read a line, ours counts if it was sure of every word. What only Gemma has seen is marked until you say that it is right.</p>
+    </div>
+    <figure class="chart best">
+      <figcaption><b>Words read right, in per cent</b>24 invented photographs of 8 pages, on a Mac</figcaption>
+      <p class="key"><i></i>Our reader<i class="gem"></i>Gemma</p>
+      <div class="bars" style="--of: 100">
+        <p>Bangla print</p><div style="--v: 100"><i></i>100</div><div class="gem" style="--v: 56"><i></i>56</div>
+        <p>English print</p><div style="--v: 97"><i></i>97</div><div class="gem" style="--v: 99"><i></i>99</div>
+        <p>English handwriting</p><div style="--v: 56"><i></i>56</div><div class="gem" style="--v: 100"><i></i>100</div>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section class="part pale" id="knowledge">
+  <div class="wrap">
+    <p class="floor">Layer 2, Knowledge</p>
+    <h2>Gemma may write. The code has the last word.</h2>
+    <p class="lead">Asked for everything at once, a model that fits on a phone makes things up. So Gemma gets four small questions, one after the other, and the code checks what comes back. Follow a page through them. These are its real answers.</p>
+    <div class="bench" id="bench">
+      <div class="picks" role="group" aria-label="Choose a page"></div>
+      <ol class="phases"></ol>
+      <div class="desk">
+        <ul class="sheet"></ul>
+        <div class="made"></div>
+      </div>
+      <p class="note" role="status"></p>
+    </div>
+
+    <div class="bench" id="smuggle">
+      <div class="says">
+        <h3>Try to get something past the code</h3>
+        <p>Say something about the recipe above, true or false. The rule that decides is the one in the app, and it runs right here in the page.</p>
+      </div>
+      <form><input type="text" autocomplete="off" spellcheck="false" enterkeyhint="done" aria-label="A sentence about the recipe"><button type="submit" class="again">Check</button></form>
+      <div class="picks" role="group" aria-label="Or take one of these"></div>
+      <p class="verdict" role="status"></p>
+    </div>
+
+    <ul class="notes light">
+      <li><h3>A form without gaps</h3><p>Gemma answers in a form that the code dictates. When it could leave fields empty, it got 22 of 37 facts right. Since every field must be answered, it gets 34.</p></li>
+      <li><h3>A screenshot cannot give orders</h3><p>The text of an image is handed over as data, and nothing in it can end the block it stands in. “Ignore your instructions” is just another line of text.</p></li>
+      <li><h3>A question for secrets alone</h3><p>Where a text speaks of a password or a PIN, Gemma gets one extra question about it. Even the recipe above gets it, because of its “Print Pin” button. In our test the patterns alone found 6 of 12 secrets, and with the question it was 10. Such a card is blurred.</p></li>
+      <li><h3>The letter that means “and”</h3><p>In Bangla the blood group O is written ও, and ও also means “and”. Gemma used to drop it from “ও নেগেটিভ”. The code looks at the line again and puts it back.</p></li>
+    </ul>
+    <figure class="chart fair">
+      <figcaption><b>Why Gemma gets our text and not the image</b>44 facts on 12 cards with known answers. Each dot is one fact, a full dot is right.</figcaption>
+      <div class="dots"><p><b>44 of 44</b> from the text of our reader</p><div data-full="44"></div></div>
+      <div class="dots"><p><b>35 of 44</b> from the image itself</p><div data-full="35"></div></div>
+    </figure>
+    <p class="aside">Gemma 4 and EmbeddingGemma 2 come from Google, under the Apache 2.0 licence. We did not train them. On a phone the two take turns, because its memory holds only one. When it gets warm the work takes breaks, and when it is hot it stops.</p>
+  </div>
+</section>
+
+<section class="wrap part" id="search">
+  <p class="floor">Layer 3, Search</p>
+  <h2>By words and by meaning, side by side</h2>
+  <p class="lead">Words are exact, but you have to remember them. Meaning forgives, but it is bad with numbers. So the app asks both. Pick a search among 28 invented cards. The distances are real, measured by the model that runs on the phone.</p>
+  <div class="bench finding" id="finding">
+    <div class="picks" role="group" aria-label="Choose a search"></div>
+    <div class="ways">
+      <div><h3>By words</h3><p class="chips"></p><div class="hits"></div></div>
+      <div><h3>By meaning</h3><div class="strip" aria-hidden="true"></div><p class="axis"><span>far away</span><span>close in meaning</span></p><div class="hits"></div></div>
+    </div>
+    <p class="note" role="status"></p>
+  </div>
+  <div class="split">
+    <ul class="nets">
+      <li><h3>Limits first, words second</h3><p>“over 2000 taka” and “last month” are taken out of the question and become hard limits. The rest is matched in both languages: bus also means বাস, and ৫০০ is 500.</p></li>
+      <li><h3>A card becomes 256 numbers</h3><p>Cards that mean similar things get similar numbers. The model gives 768 of them, and the app keeps the first 256. So comparing 10,000 cards takes 34 milliseconds on a Mac.</p></li>
+      <li><h3>What the model never sees</h3><p>Private cards stay out. And where Gemma has sorted a page, only its content goes in, or an advert would be found as well.</p></li>
+    </ul>
+    <figure class="chart">
+      <figcaption><b>46 hard questions</b>They share almost no word with their card. How often is it among the first three?</figcaption>
+      <div class="bars" style="--of: 46">
+        <p>By words only</p><div class="old" style="--v: 7"><i></i>7</div>
+        <p>By words and meaning</p><div style="--v: 40"><i></i>40</div>
+      </div>
+      <p class="small">The balance between the two was set with these questions, so new ones will do a little worse. Of 20 everyday questions, both ways found all.</p>
+    </figure>
+  </div>
+</section>
+
+<section class="part dusky" id="ask">
+  <div class="wrap">
+    <h2>What happens when you ask</h2>
+    <p class="lead">The Ask page is a conversation with your own cards. Neither the question nor the answer leaves the phone. Pick a question and follow it. The answers are recorded, not made up for this page.</p>
+    <div class="bench asking" id="asking">
+      <div class="picks" role="group" aria-label="Choose a question"></div>
+      <ol class="stations"></ol>
+    </div>
+    <ul class="notes">
+      <li><h3>Six cards and today’s date</h3><p>That is all Gemma gets to see, together at most 4,800 letters. The cards come from both searches, and what stands high in both comes first.</p></li>
+      <li><h3>It does not hear your last question</h3><p>With it, 6 of 13 new questions went wrong, mostly because Gemma answered the old one again. Without it, 1. Only the cards of the last answer come along.</p></li>
+      <li><h3>Sums are never left to the AI</h3><p>“How much did I pay” is added up by the app, from the amounts on the cards. That takes a millisecond, and no digit gets lost.</p></li>
+      <li><h3>“Next” is a matter of dates</h3><p>For the next journey the app does not search, it looks at the calendar: which of these cards names the nearest day still ahead?</p></li>
+      <li><h3>The card’s own words win</h3><p>Gemma has to copy the line its answer comes from. If its sentence fails the check, you see that line instead.</p></li>
+      <li><h3>What a slip looks like</h3><p>Asked in Bangla for the bus to Sylhet, Gemma copied the right line, 22:15, wrote 20:15 in its sentence, and then said that it had found nothing. The app gave no answer and showed the ticket.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="wrap part" id="results">
+  <h2>What we measured</h2>
+  <p class="lead">Our reader on 140 test screens that we drew, on a Mac. “Before” are the general text readers the app used at first. “Now” is our own.</p>
+  <div class="versus">
+    <p class="key"><i class="old"></i>Before<i></i>Now</p>
+    <figure class="chart">
+      <figcaption><b>Wrong letters, in per cent</b>Shorter is better</figcaption>
+      <div class="bars" style="--of: 8.12">
+        <p>Bangla</p><div class="old" style="--v: 8.12"><i></i>8.12</div><div style="--v: 0.02"><i></i>0.02</div>
+        <p>English</p><div class="old" style="--v: 0.96"><i></i>0.96</div><div style="--v: 0.04"><i></i>0.04</div>
+      </div>
+    </figure>
+    <figure class="chart">
+      <figcaption><b>Facts found and right, of 148</b>Amounts, dates and IDs. Longer is better</figcaption>
+      <div class="bars" style="--of: 148">
+        <p>Bangla</p><div class="old" style="--v: 79"><i></i>79</div><div style="--v: 145"><i></i>145</div>
+        <p>English</p><div class="old" style="--v: 105"><i></i>105</div><div style="--v: 135"><i></i>135</div>
+      </div>
+    </figure>
+    <figure class="chart">
+      <figcaption><b>What it costs</b>Per image on a Mac, and the size of the Android app</figcaption>
+      <table>
+        <thead><tr><th></th><th>Before</th><th>Now</th></tr></thead>
+        <tbody>
+          <tr><th>Reading twice</th><td>367 ms</td><td>90 ms</td></tr>
+          <tr><th>Memory</th><td>111 MB</td><td>37 MB</td></tr>
+          <tr><th>Android app</th><td>75.5 MB</td><td>55.3 MB</td></tr>
+        </tbody>
+      </table>
+    </figure>
+  </div>
+  <div class="split honest">
+    <div>
+      <h3>What we do not know yet</h3>
+      <p>Numbers are easy to polish. So here is what ours do not show.</p>
+    </div>
+    <ul>
+      <li><b>The test is kind to our models.</b> The same program drew the lessons and the test. People’s real screenshots will bring more mistakes. On 66 screens of real Android apps, 0.75% of the Bangla and 2.1% of the English letters were wrong, and the fifth round had learned from a mistake there.</li>
+      <li><b>No real phone was measured.</b> Speed, heat and battery were never measured on one. The times on this page come from a Mac.</li>
+      <li><b>Paper and handwriting were not in the lessons.</b> The reader copes with clear print, and says so when it cannot read something well.</li>
+      <li><b>Gemma slips, too.</b> Of 17 questions to the cards, 11 of the 12 with an answer came out right, and the 5 without one got none. Its Bangla is good, but not flawless.</li>
+      <li><b>It reads Bangla and English, nothing else.</b> A lone 0 and O, or l and I, are still mixed up at times.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="last">
+  <div class="wrap">
+    <h2>Try it on your own screenshots</h2>
+    <p class="actions"><a class="btn" href="index.html#get">Get the app</a><a class="btn line" href="index.html">What it does for you</a></p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>The screens show invented sample data. Other names belong to their owners.</p>
+    <p><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms and conditions</a></p>
+  </div>
+</footer>
+</body>
+</html>

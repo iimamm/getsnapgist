@@ -545,6 +545,19 @@ p {
   content: counter(step) ". ";
 }
 
+.inside {
+  margin-top: 34px;
+  font-weight: 700;
+  font-size: 1.25rem;
+}
+.inside a {
+  color: var(--brand);
+  text-underline-offset: 6px;
+}
+.inside a::after {
+  content: " →";
+}
+
 #features {
   padding-top: var(--gap);
 }
